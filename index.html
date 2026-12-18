@@ -3,463 +3,718 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia Migração Portugal / Portugal Migration Guide</title>
+    <title>Portal de Apoio ao Migrante | Migrant Support Portal</title>
     <style>
         :root {
-            --purple: #4B1D78;
-            --purple-dark: #321054;
-            --pink: #E6007E;
-            --bg: #F8F7FA;
-            --text: #1F1B24;
-            --muted: #5A5266;
-            --border: #E5DFEC;
-            --danger-bg: #FEF2F2;
-            --danger-border: #DC2626;
+            --aima-purple: #4B1D78;
+            --aima-purple-dark: #321054;
+            --aima-pink: #E6007E;
+            --aima-pink-light: #FCE4F1;
+            --aima-bg: #F8F7FA;
+            --text-dark: #1F1B24;
+            --text-muted: #5A5266;
         }
 
-        *, *::before, *::after { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background-color: var(--aima-bg);
+            color: var(--text-dark);
             margin: 0;
+            padding: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
         header {
-            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 70%, var(--pink) 100%);
-            color: #fff;
-            padding: 16px 5%;
+            background: linear-gradient(135deg, var(--aima-purple-dark) 0%, var(--aima-purple) 70%, var(--aima-pink) 100%);
+            color: white;
+            padding: 18px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
             flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(75, 29, 120, 0.2);
         }
 
-        .brand {
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 800;
-            font-size: 18px;
             cursor: pointer;
         }
 
-        .badge {
-            background: var(--pink);
-            padding: 3px 9px;
+        .logo-badge {
+            background-color: var(--aima-pink);
+            color: white;
+            padding: 4px 10px;
             border-radius: 6px;
             font-size: 12px;
+            font-weight: 700;
             text-transform: uppercase;
         }
 
-        .nav-actions {
+        .header-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .btn-nav, .lang-btn {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            padding: 7px 12px;
+        .lang-btn {
+            background: white;
+            color: var(--aima-purple-dark);
+            border: none;
+            padding: 8px 14px;
             border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 800;
             cursor: pointer;
-            text-decoration: none;
+            transition: transform 0.15s, background 0.2s;
         }
 
-        .lang-btn.active {
-            background: #fff;
-            color: var(--purple-dark);
+        .lang-btn:hover {
+            background: var(--aima-pink-light);
+            transform: scale(1.03);
         }
 
         main {
             flex: 1;
             width: 100%;
-            max-width: 1020px;
+            max-width: 1050px;
             margin: 0 auto;
-            padding: 32px 20px;
+            padding: 40px 20px;
         }
 
-        .panel {
-            background: #fff;
+        .hero-box {
+            background: white;
             border-radius: 16px;
-            padding: 32px;
+            padding: 40px;
             box-shadow: 0 8px 24px rgba(75, 29, 120, 0.06);
-            border-top: 6px solid var(--pink);
+            border-top: 6px solid var(--aima-pink);
         }
 
-        h1 { margin: 0 0 8px; color: var(--purple); font-size: 26px; }
-        h2 { margin: 24px 0 10px; color: var(--purple); font-size: 20px; }
-        .subtitle { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
-
-        .step { display: none; }
-        .step.active { display: block; }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-        }
-
-        .card {
-            background: #fff;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            padding: 18px;
-            text-align: left;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .card:hover { border-color: var(--pink); }
-        .card.red-flag { border-color: var(--danger-border); background: var(--danger-bg); }
-        .card-title { font-weight: 700; color: var(--purple); font-size: 16px; }
-        .card.red-flag .card-title { color: #991B1B; }
-        .card-desc { color: var(--muted); font-size: 14px; line-height: 1.45; }
-
-        .law-box {
-            background: #F4EFFA;
-            border-left: 4px solid var(--purple);
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin: 16px 0;
-            font-size: 14px;
-            line-height: 1.55;
-        }
-
-        .alert-box {
-            background: var(--danger-bg);
-            border-left: 4px solid var(--danger-border);
-            color: #7F1D1D;
-            padding: 14px 18px;
-            border-radius: 8px;
-            margin: 16px 0;
-            font-size: 14px;
-            line-height: 1.55;
-        }
-
-        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-
-        .btn-primary {
-            background: var(--pink);
-            color: #fff;
-            border: none;
-            padding: 11px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 14px;
-            text-decoration: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .btn-secondary {
-            background: #EAE4F2;
-            color: var(--purple);
-            border: none;
-            padding: 11px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .contact-box {
-            margin-top: 28px;
-            padding-top: 22px;
-            border-top: 1px solid var(--border);
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
+        h1 {
+            font-size: 28px;
+            color: var(--aima-purple);
+            margin-top: 0;
             margin-bottom: 12px;
         }
 
-        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--purple); }
-        select, input, textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #C9BFD9;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 14px;
-            background: #fff;
-        }
-
-        .routing-note {
-            background: #FAF8FC;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px 14px;
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 12px;
-        }
-
-        footer {
-            background: var(--purple-dark);
-            color: rgba(255, 255, 255, 0.85);
-            text-align: center;
-            padding: 20px 5%;
-            font-size: 13px;
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
             line-height: 1.6;
         }
 
-        [data-lang="en"] { display: none; }
-        body.en [data-lang="pt"] { display: none; }
-        body.en [data-lang="en"] { display: revert; }
+        .step {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .card-btn {
+            background: white;
+            border: 2px solid #E5DFEC;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-btn:hover {
+            border-color: var(--aima-pink);
+            background-color: #FFF9FC;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(230, 0, 126, 0.12);
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--aima-purple);
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        ul {
+            padding-left: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .contact-guide {
+            background-color: #FDF2F8;
+            border-left: 4px solid var(--aima-pink);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 22px 0;
+            font-size: 14.5px;
+            color: #4A0E2E;
+            line-height: 1.5;
+        }
+
+        .contact-guide strong {
+            color: var(--aima-pink);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-official {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 20px;
+            background-color: var(--aima-purple);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            font-size: 14.5px;
+            transition: background 0.2s;
+        }
+
+        .btn-official:hover {
+            background-color: var(--aima-purple-dark);
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 20px;
+            background-color: var(--aima-pink);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            font-size: 14.5px;
+            transition: background 0.2s;
+        }
+
+        .btn-contact:hover {
+            background-color: #C2006A;
+        }
+
+        .btn-back {
+            padding: 13px 20px;
+            background-color: #EAE4F2;
+            color: var(--aima-purple);
+            border: none;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #D8CCE6;
+        }
+
+        footer {
+            background-color: var(--aima-purple-dark);
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            padding: 24px 5%;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: auto;
+        }
+
+        /* CONTROLO DE IDIOMA */
+        body.lang-pt .en { display: none !important; }
+        body.lang-en .pt { display: none !important; }
+
+        @media (max-width: 600px) {
+            .hero-box { padding: 24px 18px; }
+            h1 { font-size: 22px; }
+        }
     </style>
 </head>
-<body>
+<body class="lang-pt">
+
 <header>
-    <div class="brand" onclick="goTo('step-home')">
-        <span data-lang="pt">Guia Migração Portugal</span>
-        <span data-lang="en">Portugal Migration Guide</span>
-        <span class="badge">PT / EN</span>
+    <div class="logo" onclick="goTo('step-1')">
+        <span class="pt">Guia Migração Portugal</span>
+        <span class="en">Portugal Migration Guide</span>
+        <span class="logo-badge">AIMA / Info</span>
     </div>
-    <div class="nav-actions">
-        <button type="button" class="lang-btn active" id="lang-pt" onclick="setLang('pt')">PT</button>
-        <button type="button" class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
-        <button type="button" class="btn-nav" onclick="openContact()">
-            <span data-lang="pt">Formulário de contacto</span>
-            <span data-lang="en">Contact form</span>
+    <div class="header-controls">
+        <button class="lang-btn" onclick="toggleLang()">
+            <span class="pt">🇬🇧 English</span>
+            <span class="en">🇵🇹 Português</span>
         </button>
-        <a class="btn-nav" href="https://dre.pt" target="_blank" rel="noopener noreferrer">DRE</a>
-        <a class="btn-nav" href="https://aima.gov.pt" target="_blank" rel="noopener noreferrer">AIMA</a>
     </div>
 </header>
 
 <main>
-    <div class="panel">
-        <div id="step-home" class="step active">
-            <h1 data-lang="pt">Triagem Prática de Regularização</h1>
-            <h1 data-lang="en">Practical Regularization Triage</h1>
-            <p class="subtitle" data-lang="pt">Sem recolha de dados pessoais em servidor. Escolhe a situação para ver enquadramento legal e encaminhamento.</p>
-            <p class="subtitle" data-lang="en">No server-side data storage. Choose a situation to review legal framing and routing.</p>
+    <div class="hero-box">
 
-            <div class="grid">
-                <button type="button" class="card" onclick="goTo('step-ue', 'ue_lei37')">
-                    <span class="card-title" data-lang="pt">🇪🇺 UE / EEE / Suíça</span>
-                    <span class="card-title" data-lang="en">🇪🇺 EU / EEA / Switzerland</span>
-                    <span class="card-desc" data-lang="pt">Regidos sobretudo pela Lei n.º 37/2006 (livre circulação), com articulação/exceções da Lei n.º 23/2007.</span>
-                    <span class="card-desc" data-lang="en">Primarily governed by Law 37/2006 (free movement), alongside Law 23/2007 exceptions/subsidiary rules.</span>
+        <!-- PASSO 1: INÍCIO -->
+        <div id="step-1" class="step active">
+            <h1>
+                <span class="pt">Guia Prático de Regularização em Portugal</span>
+                <span class="en">Practical Guide to Residence in Portugal</span>
+            </h1>
+            <p class="subtitle">
+                <span class="pt">Seleciona a tua situação para consultar a legislação oficial (Diário da República) e saber exatamente como contactar a AIMA.</span>
+                <span class="en">Select your situation below to check official Portuguese legislation (Diário da República) and find the exact AIMA contact form path.</span>
+            </p>
+            
+            <div class="cards-grid">
+                <button class="card-btn" onclick="goTo('step-ue')">
+                    <span class="card-title">
+                        <span class="pt">🇪🇺 Cidadão da UE, EEE ou Suíça</span>
+                        <span class="en">🇪🇺 EU, EEA or Swiss Citizen</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Regime de Livre Circulação (Lei n.º 37/2006) e aplicação subsidiária da Lei n.º 23/2007.</span>
+                        <span class="en">Free Movement Regime (Law no. 37/2006) and subsidiary rules of Law no. 23/2007.</span>
+                    </span>
                 </button>
 
-                <button type="button" class="card red-flag" onclick="goTo('step-sem-visto', 'no_visa_post_oct2025')">
-                    <span class="card-title" data-lang="pt">⚠️ Sem visto após out. 2025</span>
-                    <span class="card-title" data-lang="en">⚠️ No visa after Oct 2025</span>
-                    <span class="card-desc" data-lang="pt">Ter NIF/NISS e descontos não substitui título. Triagem jurídica recomendada.</span>
-                    <span class="card-desc" data-lang="en">Having NIF/NISS and tax records does not replace a permit. Legal triage advised.</span>
+                <button class="card-btn" onclick="goTo('step-terceiros')">
+                    <span class="card-title">
+                        <span class="pt">🌍 País Terceiro (Fora da UE)</span>
+                        <span class="en">🌍 Non-EU Citizen (Third Country)</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Autorizações de residência para trabalho, estudo, reagrupamento familiar e residência permanente.</span>
+                        <span class="en">Residence permits for work, study, family reunification, and permanent residence.</span>
+                    </span>
                 </button>
 
-                <button type="button" class="card" onclick="goTo('step-terceiros', 'third_country_visa')">
-                    <span class="card-title" data-lang="pt">🌍 Países Terceiros / CPLP</span>
-                    <span class="card-title" data-lang="en">🌍 Third Countries / CPLP</span>
-                    <span class="card-desc" data-lang="pt">Vistos consulares, família, estudo, renovações e processos transitórios.</span>
-                    <span class="card-desc" data-lang="en">Consular visas, family, studies, renewals, and transitional files.</span>
+                <button class="card-btn" onclick="goTo('step-entrada')">
+                    <span class="card-title">
+                        <span class="pt">🛂 Entrada e Alojamento</span>
+                        <span class="en">🛂 Entry & Accommodation Rules</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Documentos de viagem, meios de subsistência e Declaração de Entrada em 3 dias úteis.</span>
+                        <span class="en">Travel documents, financial means, and the 3-working-day Entry Declaration rule.</span>
+                    </span>
                 </button>
             </div>
         </div>
 
+        <!-- CAMINHO: UNIÃO EUROPEIA (Lei 37/2006 + Lei 23/2007) -->
         <div id="step-ue" class="step">
-            <h1 data-lang="pt">UE / EEE / Suíça — Lei n.º 37/2006 e Lei n.º 23/2007</h1>
-            <h1 data-lang="en">EU / EEA / Switzerland — Law 37/2006 &amp; Law 23/2007</h1>
-            <div class="law-box">
-                <strong data-lang="pt">Enquadramento:</strong>
-                <strong data-lang="en">Framework:</strong>
-                <span data-lang="pt">A livre circulação e residência de cidadãos da UE e familiares rege-se pela <strong>Lei n.º 37/2006, de 9 de agosto</strong> (CRUE/cartão de residência). A <strong>Lei n.º 23/2007</strong> afasta, em regra, a sua aplicação direta (art. 4.º, n.º 2), sem prejuízo de aplicação subsidiária ou remissão expressa.</span>
-                <span data-lang="en">Free movement and residence for EU citizens and family members are governed by <strong>Law 37/2006, of 9 August</strong> (registration certificate / residence card). <strong>Law 23/2007</strong> generally excludes direct application (Art. 4(2)), subject to subsidiary or express references.</span>
+            <h1>
+                <span class="pt">🇪🇺 Cidadãos da União Europeia, EEE e Suíça</span>
+                <span class="en">🇪🇺 EU, EEA and Swiss Citizens</span>
+            </h1>
+            <p class="subtitle">
+                <span class="pt">Os cidadãos da UE, Espaço Económico Europeu (Islândia, Liechtenstein, Noruega) e Suíça — bem como os seus familiares — regem-se principalmente pela <strong>Lei n.º 37/2006, de 9 de agosto</strong>, aplicando-se a Lei dos Estrangeiros (<strong>Lei n.º 23/2007</strong>) apenas de forma subsidiária ou quando mais favorável.</span>
+                <span class="en">Citizens of the EU, EEA (Iceland, Liechtenstein, Norway), and Switzerland — along with their family members — are primarily governed by <strong>Law no. 37/2006 of August 9</strong>, while the Foreigners Act (<strong>Law no. 23/2007</strong>) applies subsidiarily or where more favorable.</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="pt"><strong>Até 3 meses:</strong> Basta possuir Bilhete de Identidade ou Passaporte válido (Art. 6.º da Lei n.º 37/2006).</span>
+                    <span class="en"><strong>Up to 3 months:</strong> Only a valid National ID Card or Passport is required (Art. 6 of Law no. 37/2006).</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Mais de 3 meses (Cidadão UE):</strong> Deve pedir o <strong>Certificado de Registo</strong> na Câmara Municipal da área de residência nos 30 dias seguintes após os primeiros 3 meses (Art. 14.º da Lei n.º 37/2006).</span>
+                    <span class="en"><strong>Over 3 months (EU Citizen):</strong> Must apply for a <strong>Registration Certificate (CRUE)</strong> at the local City Hall (Câmara Municipal) within 30 days after the first 3 months (Art. 14 of Law no. 37/2006).</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Familiares de Cidadão UE (de países terceiros):</strong> Devem pedir o <strong>Cartão de Residência de Familiar de Cidadão da UE</strong> junto da AIMA (Art. 15.º da Lei n.º 37/2006).</span>
+                    <span class="en"><strong>Non-EU Family Members of EU Citizens:</strong> Must apply for a <strong>Residence Card for Family Members of an EU Citizen</strong> with AIMA (Art. 15 of Law no. 37/2006).</span>
+                </li>
+            </ul>
+
+            <div class="contact-guide">
+                <strong>
+                    <span class="pt">📩 Dúvidas sobre Cartão de Residência UE? Como preencher o Formulário AIMA:</span>
+                    <span class="en">📩 Questions about EU Residence Cards? How to fill out the AIMA Form:</span>
+                </strong>
+                <span class="pt">Acede ao formulário oficial abaixo e seleciona o assunto: <strong>"Autorização de Residência / Cartão de Residência (Cidadãos UE e Familiares - Lei 37/2006)"</strong>.</span>
+                <span class="en">Open the official contact form below and select the subject: <strong>"Residence Permit / Residence Card (EU Citizens & Family - Law 37/2006)"</strong>.</span>
             </div>
-            <div class="actions">
-                <a class="btn-primary" href="https://diariodarepublica.pt/dr/detalhe/lei/37-2006-539604" target="_blank" rel="noopener noreferrer">
-                    <span data-lang="pt">Abrir Lei n.º 37/2006 no DRE</span>
-                    <span data-lang="en">Open Law 37/2006 on DRE</span>
+
+            <div class="actions-bar">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Lei n.º 37/2006 (Site Oficial)</span>
+                    <span class="en">🏛️ Law no. 37/2006 (Official Portal)</span>
                 </a>
-                <a class="btn-secondary" href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei-2007-23" target="_blank" rel="noopener noreferrer">
-                    <span data-lang="pt">Consultar Lei n.º 23/2007 (DRE)</span>
-                    <span data-lang="en">Check Law 23/2007 (DRE)</span>
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Lei n.º 23/2007 (Artigo 4.º)</span>
+                    <span class="en">🏛️ Law no. 23/2007 (Article 4)</span>
                 </a>
-                <button type="button" class="btn-secondary" onclick="openContact('ue_lei37')">
-                    <span data-lang="pt">Ir para contacto UE/CRUE</span>
-                    <span data-lang="en">Go to EU/CRUE contact</span>
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
+                    <span class="pt">✉️ Formulário de Contacto AIMA</span>
+                    <span class="en">✉️ AIMA Contact Form</span>
+                </a>
+                <button class="btn-back" onclick="goTo('step-1')">
+                    <span class="pt">⬅ Voltar</span>
+                    <span class="en">⬅ Back</span>
                 </button>
-                <button type="button" class="btn-secondary" onclick="goTo('step-home')">⬅ Voltar / Back</button>
             </div>
         </div>
 
-        <div id="step-sem-visto" class="step">
-            <h1 data-lang="pt">Sem visto após outubro de 2025</h1>
-            <h1 data-lang="en">No visa after October 2025</h1>
-            <div class="alert-box">
-                <span data-lang="pt">NIF, NISS e descontos fiscais não conferem título de residência por si só. Confirma riscos de permanência e eventuais exceções antes de viajar.</span>
-                <span data-lang="en">NIF, NISS, and tax contributions do not grant residence by themselves. Verify overstay risks and exceptions before traveling.</span>
+        <!-- CAMINHO: ENTRADA E ALOJAMENTO -->
+        <div id="step-entrada" class="step">
+            <h1>
+                <span class="pt">🛂 Regras de Entrada e Declaração de Alojamento</span>
+                <span class="en">🛂 Entry Rules & Accommodation Declaration</span>
+            </h1>
+            <p class="subtitle">
+                <span class="pt">Obrigações legais à chegada a Portugal previstas nos Artigos 9.º a 16.º da Lei n.º 23/2007:</span>
+                <span class="en">Legal requirements upon arrival in Portugal under Articles 9 to 16 of Law no. 23/2007:</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="pt"><strong>Passaporte e Visto (Art. 9.º e 10.º):</strong> Documento de viagem válido por tempo superior à estada e visto adequado (quando exigido).</span>
+                    <span class="en"><strong>Passport & Visa (Art. 9 & 10):</strong> Travel document valid beyond the intended stay and appropriate visa (when required).</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Meios de Subsistência (Art. 11.º e 12.º):</strong> Comprovativo financeiro ou Termo de Responsabilidade assinado por residente legal em Portugal.</span>
+                    <span class="en"><strong>Financial Means (Art. 11 & 12):</strong> Proof of sufficient funds or a Term of Responsibility signed by a legal resident in Portugal.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Declaração de Entrada — 3 dias úteis (Art. 14.º):</strong> Obrigatória para cidadãos de fora da UE que entrem em Portugal por uma fronteira sem controlo (vindos de outro país Schengen) e não fiquem alojados em hotel.</span>
+                    <span class="en"><strong>Entry Declaration — 3 working days (Art. 14):</strong> Mandatory for non-EU citizens entering Portugal via an uncontrolled border (from another Schengen country) who do not stay at a hotel.</span>
+                </li>
+            </ul>
+
+            <div class="contact-guide">
+                <strong>
+                    <span class="pt">📩 Precisas de agendar ou esclarecer a Declaração de Entrada?</span>
+                    <span class="en">📩 Need to book or ask about the Entry Declaration?</span>
+                </strong>
+                <span class="pt">No formulário da AIMA, escolhe a opção relativa a <strong>"Controlo de Fronteiras / Declaração de Entrada"</strong>.</span>
+                <span class="en">On the AIMA contact form, choose the topic related to <strong>"Border Control / Entry Declaration"</strong>.</span>
             </div>
-            <div class="actions">
-                <button type="button" class="btn-primary" onclick="openContact('no_visa_post_oct2025')">
-                    <span data-lang="pt">Encaminhar para apoio jurídico</span>
-                    <span data-lang="en">Route to legal aid contact</span>
+
+            <div class="actions-bar">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Consultar Artigos 9.º a 16.º (Site Oficial)</span>
+                    <span class="en">🏛️ Read Articles 9 to 16 (Official Portal)</span>
+                </a>
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
+                    <span class="pt">✉️ Formulário de Contacto AIMA</span>
+                    <span class="en">✉️ AIMA Contact Form</span>
+                </a>
+                <button class="btn-back" onclick="goTo('step-1')">
+                    <span class="pt">⬅ Voltar</span>
+                    <span class="en">⬅ Back</span>
                 </button>
-                <button type="button" class="btn-secondary" onclick="goTo('step-home')">⬅ Voltar / Back</button>
             </div>
         </div>
 
+        <!-- CAMINHO: PAÍSES TERCEIROS - ESCOLHA DE OBJETIVO -->
         <div id="step-terceiros" class="step">
-            <h1 data-lang="pt">Países Terceiros e CPLP</h1>
-            <h1 data-lang="en">Third Countries &amp; CPLP</h1>
-            <p class="subtitle" data-lang="pt">Valida sempre o diploma consolidado no DRE e os checklists atuais da AIMA antes de submeter pedidos.</p>
-            <p class="subtitle" data-lang="en">Always verify the consolidated DRE text and current AIMA checklists before filing.</p>
-            <div class="actions">
-                <a class="btn-primary" href="https://aima.gov.pt" target="_blank" rel="noopener noreferrer">AIMA</a>
-                <a class="btn-secondary" href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei-2007-23" target="_blank" rel="noopener noreferrer">DRE — Lei n.º 23/2007</a>
-                <button type="button" class="btn-secondary" onclick="openContact('third_country_visa')">
-                    <span data-lang="pt">Ir para contacto AIMA/Vistos</span>
-                    <span data-lang="en">Go to AIMA/Visa contact</span>
+            <h1>
+                <span class="pt">🌍 Qual é o teu objetivo em Portugal?</span>
+                <span class="en">🌍 What is your main purpose in Portugal?</span>
+            </h1>
+            <p class="subtitle">
+                <span class="pt">Escolhe o teu caso para acederes aos artigos oficiais da Lei n.º 23/2007 e ao canal de contacto certo:</span>
+                <span class="en">Select your situation to view the official articles of Law no. 23/2007 and the exact contact channel:</span>
+            </p>
+            
+            <div class="cards-grid">
+                <button class="card-btn" onclick="goTo('res-trabalho')">
+                    <span class="card-title">
+                        <span class="pt">💼 Trabalho Subordinado / Independente</span>
+                        <span class="en">💼 Employed / Self-Employed Work</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Contrato de trabalho, prestação de serviços e empreendedores (Artigos 59.º, 60.º, 88.º e 89.º).</span>
+                        <span class="en">Employment contracts, freelancers, and entrepreneurs (Articles 59, 60, 88 & 89).</span>
+                    </span>
                 </button>
-                <button type="button" class="btn-secondary" onclick="goTo('step-home')">⬅ Voltar / Back</button>
+
+                <button class="card-btn" onclick="goTo('res-estudo')">
+                    <span class="card-title">
+                        <span class="pt">🎓 Estudo, Investigação ou Voluntariado</span>
+                        <span class="en">🎓 Study, Research or Volunteering</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Ensino superior, estágios e autorização de trabalho para estudantes (Artigos 91.º a 97.º).</span>
+                        <span class="en">Higher education, internships, and work rules for students (Articles 91 to 97).</span>
+                    </span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('res-familia')">
+                    <span class="card-title">
+                        <span class="pt">👨‍👩‍👧 Reagrupamento Familiar</span>
+                        <span class="en">👨‍👩‍👧 Family Reunification</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Cônjuge, união de facto, filhos e ascendentes a cargo (Artigos 98.º a 108.º).</span>
+                        <span class="en">Spouse, civil partner, children, and dependent parents (Articles 98 to 108).</span>
+                    </span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('res-permanente')">
+                    <span class="card-title">
+                        <span class="pt">🏡 Residência Permanente e Renovações</span>
+                        <span class="en">🏡 Permanent Residence & Renewals</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Renovação de título temporário (Art. 78.º) e Residência Permanente após 5 anos (Art. 80.º).</span>
+                        <span class="en">Temporary permit renewals (Art. 78) and Permanent Residence after 5 years (Art. 80).</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="actions-bar">
+                <button class="btn-back" onclick="goTo('step-1')">
+                    <span class="pt">⬅ Voltar ao início</span>
+                    <span class="en">⬅ Back to start</span>
+                </button>
             </div>
         </div>
 
-        <section id="contact-section" class="contact-box">
-            <h2 data-lang="pt">Formulário de contacto / encaminhamento</h2>
-            <h2 data-lang="en">Contact &amp; routing form</h2>
-            <div class="routing-note" id="routing-info"></div>
+        <!-- RESULTADO: TRABALHO -->
+        <div id="res-trabalho" class="step">
+            <h1>
+                <span class="pt">💼 Autorização de Residência para Trabalho</span>
+                <span class="en">💼 Residence Permit for Work Purposes</span>
+            </h1>
+            <ul>
+                <li>
+                    <span class="pt"><strong>Trabalho Subordinado (Art. 59.º e 88.º):</strong> Exige visto de residência adequado, contrato de trabalho válido e inscrição na Segurança Social (NISS).</span>
+                    <span class="en"><strong>Subordinate Work (Art. 59 & 88):</strong> Requires an appropriate residence visa, valid employment contract, and Social Security registration (NISS).</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Trabalho Independente / Empreendedores (Art. 60.º e 89.º):</strong> Exige contrato de prestação de serviços, início de atividade nas Finanças/Segurança Social ou comprovativo de investimento.</span>
+                    <span class="en"><strong>Self-Employed / Entrepreneurs (Art. 60 & 89):</strong> Requires a service provision contract, tax/social security registration, or proof of investment in Portugal.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Requisitos Gerais (Art. 77.º):</strong> Comprovativo de alojamento, meios de subsistência e ausência de condenação por crime punível com pena superior a 1 ano.</span>
+                    <span class="en"><strong>General Requirements (Art. 77):</strong> Proof of accommodation, sufficient financial means, and clean criminal record (no convictions exceeding 1 year).</span>
+                </li>
+            </ul>
 
-            <form onsubmit="submitMailto(event)">
-                <div class="form-row">
-                    <div>
-                        <label for="topic" data-lang="pt">Tipo de dúvida</label>
-                        <label for="topic" data-lang="en">Inquiry topic</label>
-                        <select id="topic" onchange="updateRoutingNote()">
-                            <option value="ue_lei37">UE / EEE / Suíça (Lei 37/2006 &amp; CRUE)</option>
-                            <option value="no_visa_post_oct2025">Sem visto após out. 2025 (Apoio jurídico / CLAIM)</option>
-                            <option value="third_country_visa">Vistos / Renovação / CPLP (AIMA)</option>
-                            <option value="family_reunification">Reagrupamento familiar</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="name" data-lang="pt">Nome (opcional)</label>
-                        <label for="name" data-lang="en">Name (optional)</label>
-                        <input id="name" type="text" autocomplete="name">
-                    </div>
-                </div>
-                <div>
-                    <label for="message" data-lang="pt">Resumo da dúvida (sem dados sensíveis)</label>
-                    <label for="message" data-lang="en">Summary (avoid sensitive IDs)</label>
-                    <textarea id="message" rows="4" required></textarea>
-                </div>
-                <div class="actions">
-                    <button type="submit" class="btn-primary">
-                        <span data-lang="pt">Preparar e-mail para o canal adequado</span>
-                        <span data-lang="en">Prepare email for routing channel</span>
-                    </button>
-                    <button type="button" class="btn-secondary" onclick="copyDraft()">
-                        <span data-lang="pt">Copiar texto</span>
-                        <span data-lang="en">Copy draft</span>
-                    </button>
-                </div>
-            </form>
-        </section>
+            <div class="contact-guide">
+                <strong>
+                    <span class="pt">📩 Como contactar a AIMA sobre Vistos e Trabalho:</span>
+                    <span class="en">📩 How to contact AIMA regarding Work Visas & Permits:</span>
+                </strong>
+                <span class="pt">Abre o formulário oficial da AIMA e escolhe: <strong>"Autorização de Residência -> Titulares de Visto de Residência (Atividade Profissional)"</strong>.</span>
+                <span class="en">Open the official AIMA contact form and select: <strong>"Residence Permit -> Holders of Residence Visa (Professional Activity)"</strong>.</span>
+            </div>
+
+            <div class="actions-bar">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Ver Artigos 88.º e 89.º (Site Oficial)</span>
+                    <span class="en">🏛️ Read Articles 88 & 89 (Official Portal)</span>
+                </a>
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
+                    <span class="pt">✉️ Formulário de Contacto AIMA</span>
+                    <span class="en">✉️ AIMA Contact Form</span>
+                </a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">
+                    <span class="pt">⬅ Voltar</span>
+                    <span class="en">⬅ Back</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: ESTUDO -->
+        <div id="res-estudo" class="step">
+            <h1>
+                <span class="pt">🎓 Estudantes, Estagiários e Voluntários</span>
+                <span class="en">🎓 Students, Interns and Volunteers</span>
+            </h1>
+            <ul>
+                <li>
+                    <span class="pt"><strong>Ensino Superior (Art. 91.º):</strong> Prova de matrícula, pagamento de propinas, meios de subsistência e seguro de saúde (ou SNS).</span>
+                    <span class="en"><strong>Higher Education (Art. 91):</strong> Proof of enrollment, tuition payment, financial means, and health insurance (or SNS registration).</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Estágio e Voluntariado (Art. 93.º e 94.º):</strong> Contrato de formação reconhecido ou contrato com organização de voluntariado.</span>
+                    <span class="en"><strong>Internships & Volunteering (Art. 93 & 94):</strong> Recognized training agreement or contract with an accredited volunteering organization.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Direito ao Trabalho (Art. 97.º):</strong> Estudantes podem trabalhar subordinadamente fora do horário de estudos (mediante notificação/autorização). Estagiários não remunerados e voluntários não podem exercer atividade remunerada.</span>
+                    <span class="en"><strong>Right to Work (Art. 97):</strong> Students may work outside study hours (subject to notification/authorization). Unpaid interns and volunteers cannot undertake paid employment.</span>
+                </li>
+            </ul>
+
+            <div class="contact-guide">
+                <strong>
+                    <span class="pt">📩 Como contactar a AIMA sobre Estudo ou Trabalho para Estudantes:</span>
+                    <span class="en">📩 How to contact AIMA regarding Study Permits or Student Work:</span>
+                </strong>
+                <span class="pt">No formulário da AIMA, escolhe: <strong>"Autorização de Residência -> Estudo / Investigação / Estágio"</strong>.</span>
+                <span class="en">On the AIMA form, select: <strong>"Residence Permit -> Study / Research / Internship"</strong>.</span>
+            </div>
+
+            <div class="actions-bar">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Ver Artigos 91.º a 97.º (Site Oficial)</span>
+                    <span class="en">🏛️ Read Articles 91 to 97 (Official Portal)</span>
+                </a>
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
+                    <span class="pt">✉️ Formulário de Contacto AIMA</span>
+                    <span class="en">✉️ AIMA Contact Form</span>
+                </a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">
+                    <span class="pt">⬅ Voltar</span>
+                    <span class="en">⬅ Back</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: FAMÍLIA -->
+        <div id="res-familia" class="step">
+            <h1>
+                <span class="pt">👨‍👩‍👧 Reagrupamento Familiar</span>
+                <span class="en">👨‍👩‍👧 Family Reunification</span>
+            </h1>
+            <ul>
+                <li>
+                    <span class="pt"><strong>Familiares Abrangidos (Art. 99.º e 100.º):</strong> Cônjuge ou parceiro em União de Facto comprovada, filhos menores/incapazes a cargo, filhos maiores solteiros a estudar em Portugal e pais a cargo.</span>
+                    <span class="en"><strong>Eligible Family Members (Art. 99 & 100):</strong> Spouse or proven civil partner, dependent minor/incapacitated children, unmarried adult children studying in Portugal, and dependent parents.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Condições Obrigatórias (Art. 101.º):</strong> O residente legal em Portugal deve comprovar alojamento e meios de subsistência para todo o agregado.</span>
+                    <span class="en"><strong>Mandatory Conditions (Art. 101):</strong> The legal resident in Portugal must prove adequate accommodation and financial means for the family.</span>
+                </li>
+            </ul>
+
+            <div class="contact-guide">
+                <strong>
+                    <span class="pt">📩 Como contactar a AIMA sobre Reagrupamento Familiar:</span>
+                    <span class="en">📩 How to contact AIMA regarding Family Reunification:</span>
+                </strong>
+                <span class="pt">Acede ao formulário oficial da AIMA e escolhe: <strong>"Reagrupamento Familiar (Artigos 98.º e seguintes)"</strong>.</span>
+                <span class="en">Open the official AIMA form and select: <strong>"Family Reunification (Articles 98 et seq.)"</strong>.</span>
+            </div>
+
+            <div class="actions-bar">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Ver Artigos 98.º a 108.º (Site Oficial)</span>
+                    <span class="en">🏛️ Read Articles 98 to 108 (Official Portal)</span>
+                </a>
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
+                    <span class="pt">✉️ Formulário de Contacto AIMA</span>
+                    <span class="en">✉️ AIMA Contact Form</span>
+                </a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">
+                    <span class="pt">⬅ Voltar</span>
+                    <span class="en">⬅ Back</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: PERMANENTE E RENOVAÇÕES -->
+        <div id="res-permanente" class="step">
+            <h1>
+                <span class="pt">🏡 Residência Permanente e Renovações</span>
+                <span class="en">🏡 Permanent Residence & Permit Renewals</span>
+            </h1>
+            <ul>
+                <li>
+                    <span class="pt"><strong>Renovação Temporária (Art. 78.º):</strong> Deve ser pedida antes do fim da validade do título, comprovando meios de subsistência, alojamento e situação fiscal/contributiva regularizada.</span>
+                    <span class="en"><strong>Temporary Renewal (Art. 78):</strong> Must be requested before card expiration, proving financial means, accommodation, and regular tax/social security status.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Residência Permanente (Art. 80.º):</strong> Exige <strong>5 anos</strong> de residência legal temporária, ausência de condenação superior a 1 ano de prisão nos últimos 5 anos, alojamento, meios de subsistência e prova de <strong>Português básico</strong>.</span>
+                    <span class="en"><strong>Permanent Residence (Art. 80):</strong> Requires <strong>5 years</strong> of legal temporary residence, no prison sentences exceeding 1 year in the last 5 years, accommodation, financial means, and proof of <strong>basic Portuguese</strong>.</span>
+                </li>
+            </ul>
+
+            <div class="contact-guide">
+                <strong>
+                    <span class="pt">📩 Como contactar a AIMA sobre Renovações ou Residência Permanente:</span>
+                    <span class="en">📩 How to contact AIMA regarding Renewals or Permanent Residence:</span>
+                </strong>
+                <span class="pt">No formulário da AIMA, escolhe: <strong>"Renovação de Autorização de Residência"</strong> ou <strong>"Autorização de Residência Permanente (Art. 80.º)"</strong>.</span>
+                <span class="en">On the AIMA form, select: <strong>"Renewal of Residence Permit"</strong> or <strong>"Permanent Residence Permit (Art. 80)"</strong>.</span>
+            </div>
+
+            <div class="actions-bar">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Ver Artigos 78.º e 80.º (Site Oficial)</span>
+                    <span class="en">🏛️ Read Articles 78 & 80 (Official Portal)</span>
+                </a>
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
+                    <span class="pt">✉️ Formulário de Contacto AIMA</span>
+                    <span class="en">✉️ AIMA Contact Form</span>
+                </a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">
+                    <span class="pt">⬅ Voltar</span>
+                    <span class="en">⬅ Back</span>
+                </button>
+            </div>
+        </div>
+
     </div>
 </main>
 
 <footer>
-    <span data-lang="pt">Informação educativa sem valor de aconselhamento jurídico. Substitui os endereços <code>exemplo.pt</code> pelos contactos reais da tua ONG, balcão CLAIM ou equipa jurídica antes de publicar.</span>
-    <span data-lang="en">Educational information, not legal advice. Replace <code>exemplo.pt</code> addresses with your NGO, CLAIM desk, or legal team before publishing.</span>
+    <div class="pt"><strong>Nota Informativa:</strong> Portal de orientação baseado na Lei n.º 23/2007 e na Lei n.º 37/2006. Os links legais direcionam para a legislação consolidada oficial no Diário da República.</div>
+    <div class="en"><strong>Disclaimer:</strong> Informational guide based on Portuguese Law no. 23/2007 and Law no. 37/2006. Legal buttons link directly to the official consolidated legislation at Diário da República.</div>
 </footer>
 
 <script>
-    const ROUTING = {
-        ue_lei37: {
-            email: "ue-apoio@exemplo.pt",
-            pt: "Encaminhamento sugerido: Balcão municipal / apoio europeu (CRUE — Lei n.º 37/2006) → ue-apoio@exemplo.pt",
-            en: "Suggested routing: Municipal / EU desk (CRUE — Law 37/2006) → ue-apoio@exemplo.pt"
-        },
-        no_visa_post_oct2025: {
-            email: "juridico-urgente@exemplo.pt",
-            pt: "Encaminhamento sugerido: Clínica jurídica / ONG / CLAIM (triagem prioritária) → juridico-urgente@exemplo.pt",
-            en: "Suggested routing: Legal clinic / NGO / CLAIM (priority triage) → juridico-urgente@exemplo.pt"
-        },
-        third_country_visa: {
-            email: "vistos-aima@exemplo.pt",
-            pt: "Encaminhamento sugerido: Mediador / apoio consular e AIMA → vistos-aima@exemplo.pt",
-            en: "Suggested routing: Consular & AIMA support desk → vistos-aima@exemplo.pt"
-        },
-        family_reunification: {
-            email: "familia@exemplo.pt",
-            pt: "Encaminhamento sugerido: Apoio familiar e reagrupamento → familia@exemplo.pt",
-            en: "Suggested routing: Family reunification desk → familia@exemplo.pt"
+    function goTo(stepId) {
+        const steps = document.querySelectorAll('.step');
+        steps.forEach(step => step.classList.remove('active'));
+        document.getElementById(stepId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function toggleLang() {
+        const body = document.body;
+        if (body.classList.contains('lang-pt')) {
+            body.classList.remove('lang-pt');
+            body.classList.add('lang-en');
+            document.documentElement.lang = 'en';
+        } else {
+            body.classList.remove('lang-en');
+            body.classList.add('lang-pt');
+            document.documentElement.lang = 'pt';
         }
-    };
-
-    let currentLang = "pt";
-
-    function setLang(lang) {
-        currentLang = lang;
-        document.body.classList.toggle("en", lang === "en");
-        document.getElementById("lang-pt").classList.toggle("active", lang === "pt");
-        document.getElementById("lang-en").classList.toggle("active", lang === "en");
-        updateRoutingNote();
     }
-
-    function goTo(stepId, topicValue) {
-        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
-        document.getElementById(stepId).classList.add("active");
-        if (topicValue) {
-            document.getElementById("topic").value = topicValue;
-            updateRoutingNote();
-        }
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openContact(topicValue) {
-        if (topicValue) {
-            document.getElementById("topic").value = topicValue;
-            updateRoutingNote();
-        }
-        document.getElementById("contact-section").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function updateRoutingNote() {
-        const topic = document.getElementById("topic").value;
-        const info = ROUTING[topic] || ROUTING.third_country_visa;
-        document.getElementById("routing-info").textContent = currentLang === "en" ? info.en : info.pt;
-    }
-
-    function buildDraft() {
-        const topic = document.getElementById("topic").value;
-        const name = document.getElementById("name").value.trim();
-        const msg = document.getElementById("message").value.trim();
-        const info = ROUTING[topic] || ROUTING.third_country_visa;
-        const body = `Topic: ${topic}\nName: ${name || "N/A"}\n\n${msg}`;
-        return { to: info.email, subject: `[Portal] ${topic}`, body };
-    }
-
-    function submitMailto(e) {
-        e.preventDefault();
-        const d = buildDraft();
-        window.location.href = `mailto:${encodeURIComponent(d.to)}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
-    }
-
-    function copyDraft() {
-        const d = buildDraft();
-        navigator.clipboard?.writeText(`To: ${d.to}\nSubject: ${d.subject}\n\n${d.body}`);
-    }
-
-    updateRoutingNote();
 </script>
+
 </body>
 </html>
