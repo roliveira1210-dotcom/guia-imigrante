@@ -3,489 +3,463 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal de Apoio ao Migrante - Guia Lei n.º 23/2007</title>
+    <title>Guia Migração Portugal / Portugal Migration Guide</title>
     <style>
         :root {
-            --aima-purple: #4B1D78;
-            --aima-purple-dark: #321054;
-            --aima-pink: #E6007E;
-            --aima-pink-light: #FCE4F1;
-            --aima-bg: #F8F7FA;
-            --text-dark: #1F1B24;
-            --text-muted: #5A5266;
+            --purple: #4B1D78;
+            --purple-dark: #321054;
+            --pink: #E6007E;
+            --bg: #F8F7FA;
+            --text: #1F1B24;
+            --muted: #5A5266;
+            --border: #E5DFEC;
+            --danger-bg: #FEF2F2;
+            --danger-border: #DC2626;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--aima-bg);
-            color: var(--text-dark);
+            background: var(--bg);
+            color: var(--text);
             margin: 0;
-            padding: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* BARRA SUPERIOR (ESTILO WEBSITE OFICIAL) */
         header {
-            background: linear-gradient(135deg, var(--aima-purple-dark) 0%, var(--aima-purple) 70%, var(--aima-pink) 100%);
-            color: white;
-            padding: 18px 5%;
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 70%, var(--pink) 100%);
+            color: #fff;
+            padding: 16px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(75, 29, 120, 0.2);
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
-        .logo {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
+        .brand {
             display: flex;
             align-items: center;
             gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
             cursor: pointer;
         }
 
-        .logo-badge {
-            background-color: var(--aima-pink);
-            color: white;
-            padding: 4px 10px;
+        .badge {
+            background: var(--pink);
+            padding: 3px 9px;
             border-radius: 6px;
-            font-size: 13px;
-            font-weight: 700;
+            font-size: 12px;
             text-transform: uppercase;
         }
 
-        .header-link {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 14px;
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav, .lang-btn {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 7px 12px;
             border-radius: 6px;
-            transition: background 0.2s;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
         }
 
-        .header-link:hover {
-            background: rgba(255, 255, 255, 0.28);
+        .lang-btn.active {
+            background: #fff;
+            color: var(--purple-dark);
         }
 
-        /* CONTEÚDO PRINCIPAL (OCUPA O ECRÃ INTEIRO) */
         main {
             flex: 1;
             width: 100%;
-            max-width: 1050px;
+            max-width: 1020px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 32px 20px;
         }
 
-        .hero-box {
-            background: white;
+        .panel {
+            background: #fff;
             border-radius: 16px;
-            padding: 40px;
+            padding: 32px;
             box-shadow: 0 8px 24px rgba(75, 29, 120, 0.06);
-            border-top: 6px solid var(--aima-pink);
+            border-top: 6px solid var(--pink);
         }
 
-        h1 {
-            font-size: 28px;
-            color: var(--aima-purple);
-            margin-top: 0;
+        h1 { margin: 0 0 8px; color: var(--purple); font-size: 26px; }
+        h2 { margin: 24px 0 10px; color: var(--purple); font-size: 20px; }
+        .subtitle { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
+
+        .step { display: none; }
+        .step.active { display: block; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .card:hover { border-color: var(--pink); }
+        .card.red-flag { border-color: var(--danger-border); background: var(--danger-bg); }
+        .card-title { font-weight: 700; color: var(--purple); font-size: 16px; }
+        .card.red-flag .card-title { color: #991B1B; }
+        .card-desc { color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+        .law-box {
+            background: #F4EFFA;
+            border-left: 4px solid var(--purple);
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .alert-box {
+            background: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            color: #7F1D1D;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+        .btn-primary {
+            background: var(--pink);
+            color: #fff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-secondary {
+            background: #EAE4F2;
+            color: var(--purple);
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .contact-box {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
             margin-bottom: 12px;
         }
 
-        .subtitle {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        .step {
-            display: none;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-
-        .step.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* GRELHA DE CARTÕES PARA PREENCHER O MONITOR */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-            margin-top: 20px;
-        }
-
-        .card-btn {
-            background: white;
-            border: 2px solid #E5DFEC;
-            border-radius: 12px;
-            padding: 22px;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .card-btn:hover {
-            border-color: var(--aima-pink);
-            background-color: #FFF9FC;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(230, 0, 126, 0.12);
-        }
-
-        .card-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--aima-purple);
-        }
-
-        .card-desc {
+        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--purple); }
+        select, input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #C9BFD9;
+            border-radius: 8px;
+            font-family: inherit;
             font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.4;
+            background: #fff;
         }
 
-        /* LISTAS E DETALHES */
-        ul {
-            padding-left: 20px;
-            line-height: 1.8;
-            font-size: 16px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        /* CAIXA COM O ARTIGO EXATO DA LEI */
-        .law-excerpt {
-            background-color: #F4EFFA;
-            border-left: 4px solid var(--aima-purple);
-            padding: 16px 20px;
+        .routing-note {
+            background: #FAF8FC;
+            border: 1px solid var(--border);
             border-radius: 8px;
-            margin: 20px 0;
-            font-size: 14px;
-            color: #2D1A42;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
         }
 
-        .law-excerpt strong {
-            color: var(--aima-purple);
-            display: block;
-            margin-bottom: 6px;
-            font-size: 15px;
-        }
-
-        /* BOTÕES DE AÇÃO E PDF */
-        .actions-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .pdf-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 22px;
-            background-color: var(--aima-pink);
-            color: white;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 8px;
-            font-size: 15px;
-            transition: background 0.2s;
-        }
-
-        .pdf-link:hover {
-            background-color: #C2006A;
-        }
-
-        .btn-back {
-            padding: 14px 22px;
-            background-color: #EAE4F2;
-            color: var(--aima-purple);
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-back:hover {
-            background-color: #D8CCE6;
-        }
-
-        /* RODAPÉ */
         footer {
-            background-color: var(--aima-purple-dark);
-            color: rgba(255, 255, 255, 0.8);
+            background: var(--purple-dark);
+            color: rgba(255, 255, 255, 0.85);
             text-align: center;
-            padding: 24px 5%;
+            padding: 20px 5%;
             font-size: 13px;
             line-height: 1.6;
-            margin-top: auto;
         }
 
-        @media (max-width: 600px) {
-            .hero-box { padding: 24px 18px; }
-            h1 { font-size: 22px; }
-        }
+        [data-lang="en"] { display: none; }
+        body.en [data-lang="pt"] { display: none; }
+        body.en [data-lang="en"] { display: revert; }
     </style>
 </head>
 <body>
-
 <header>
-    <div class="logo" onclick="goTo('step-1')">
-        <span>Guia Migração Portugal</span>
-        <span class="logo-badge">Lei 23/2007</span>
+    <div class="brand" onclick="goTo('step-home')">
+        <span data-lang="pt">Guia Migração Portugal</span>
+        <span data-lang="en">Portugal Migration Guide</span>
+        <span class="badge">PT / EN</span>
     </div>
-    <a class="header-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir PDF Completo</a>
+    <div class="nav-actions">
+        <button type="button" class="lang-btn active" id="lang-pt" onclick="setLang('pt')">PT</button>
+        <button type="button" class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
+        <button type="button" class="btn-nav" onclick="openContact()">
+            <span data-lang="pt">Formulário de contacto</span>
+            <span data-lang="en">Contact form</span>
+        </button>
+        <a class="btn-nav" href="https://dre.pt" target="_blank" rel="noopener noreferrer">DRE</a>
+        <a class="btn-nav" href="https://aima.gov.pt" target="_blank" rel="noopener noreferrer">AIMA</a>
+    </div>
 </header>
 
 <main>
-    <div class="hero-box">
+    <div class="panel">
+        <div id="step-home" class="step active">
+            <h1 data-lang="pt">Triagem Prática de Regularização</h1>
+            <h1 data-lang="en">Practical Regularization Triage</h1>
+            <p class="subtitle" data-lang="pt">Sem recolha de dados pessoais em servidor. Escolhe a situação para ver enquadramento legal e encaminhamento.</p>
+            <p class="subtitle" data-lang="en">No server-side data storage. Choose a situation to review legal framing and routing.</p>
 
-        <!-- PASSO 1: INÍCIO -->
-        <div id="step-1" class="step active">
-            <h1>Bem-vindo ao Guia Prático de Regularização</h1>
-            <p class="subtitle">Seleciona a tua situação abaixo para consultar os requisitos legais, prazos e os artigos exatos da <strong>Lei dos Estrangeiros (Lei n.º 23/2007)</strong>.</p>
-            
-            <div class="cards-grid">
-                <button class="card-btn" onclick="goTo('step-ue')">
-                    <span class="card-title">🇪🇺 Cidadão da União Europeia / EEE</span>
-                    <span class="card-desc">Regras de livre circulação e registo para cidadãos europeus e familiares (Artigo 4.º).</span>
+            <div class="grid">
+                <button type="button" class="card" onclick="goTo('step-ue', 'ue_lei37')">
+                    <span class="card-title" data-lang="pt">🇪🇺 UE / EEE / Suíça</span>
+                    <span class="card-title" data-lang="en">🇪🇺 EU / EEA / Switzerland</span>
+                    <span class="card-desc" data-lang="pt">Regidos sobretudo pela Lei n.º 37/2006 (livre circulação), com articulação/exceções da Lei n.º 23/2007.</span>
+                    <span class="card-desc" data-lang="en">Primarily governed by Law 37/2006 (free movement), alongside Law 23/2007 exceptions/subsidiary rules.</span>
                 </button>
 
-                <button class="card-btn" onclick="goTo('step-terceiros')">
-                    <span class="card-title">🌍 Cidadão de País Terceiro (Fora da UE)</span>
-                    <span class="card-desc">Vistos e Autorizações de Residência para trabalho, estudo, família ou residência permanente.</span>
+                <button type="button" class="card red-flag" onclick="goTo('step-sem-visto', 'no_visa_post_oct2025')">
+                    <span class="card-title" data-lang="pt">⚠️ Sem visto após out. 2025</span>
+                    <span class="card-title" data-lang="en">⚠️ No visa after Oct 2025</span>
+                    <span class="card-desc" data-lang="pt">Ter NIF/NISS e descontos não substitui título. Triagem jurídica recomendada.</span>
+                    <span class="card-desc" data-lang="en">Having NIF/NISS and tax records does not replace a permit. Legal triage advised.</span>
                 </button>
 
-                <button class="card-btn" onclick="goTo('step-entrada')">
-                    <span class="card-title">🛂 Entrada e Declaração de Alojamento</span>
-                    <span class="card-desc">Documentos na fronteira, meios de subsistência e prazo de 3 dias úteis (Artigos 9.º a 16.º).</span>
+                <button type="button" class="card" onclick="goTo('step-terceiros', 'third_country_visa')">
+                    <span class="card-title" data-lang="pt">🌍 Países Terceiros / CPLP</span>
+                    <span class="card-title" data-lang="en">🌍 Third Countries / CPLP</span>
+                    <span class="card-desc" data-lang="pt">Vistos consulares, família, estudo, renovações e processos transitórios.</span>
+                    <span class="card-desc" data-lang="en">Consular visas, family, studies, renewals, and transitional files.</span>
                 </button>
             </div>
         </div>
 
-        <!-- CAMINHO: UNIÃO EUROPEIA (Artigo 4.º - Página 4 do PDF) -->
         <div id="step-ue" class="step">
-            <h1>Cidadãos da União Europeia, EEE e Suíça</h1>
-            <p class="subtitle">A Lei n.º 23/2007 define exceções claras para cidadãos europeus e seus familiares.</p>
-            <ul>
-                <li><strong>Livre Circulação:</strong> Tens direito de entrar, permanecer e trabalhar em Portugal sem necessidade de visto.</li>
-                <li><strong>Estadas superiores a 3 meses:</strong> Deves solicitar o <strong>Certificado de Registo (CRUE)</strong> na Câmara Municipal da tua área de residência.</li>
-            </ul>
-
-            <div class="law-excerpt">
-                <strong>Texto Oficial — Artigo 4.º, n.º 2 (Página 4 do PDF):</strong>
-                "A presente lei não é aplicável a: a) Nacionais de um Estado membro da União Europeia, de um Estado Parte no Espaço Económico Europeu ou de um Estado terceiro com o qual a Comunidade Europeia tenha concluído um acordo de livre circulação de pessoas; (...) c) Nacionais de Estados terceiros membros da família de cidadão português ou de cidadão estrangeiro abrangido pelas alíneas anteriores."
+            <h1 data-lang="pt">UE / EEE / Suíça — Lei n.º 37/2006 e Lei n.º 23/2007</h1>
+            <h1 data-lang="en">EU / EEA / Switzerland — Law 37/2006 &amp; Law 23/2007</h1>
+            <div class="law-box">
+                <strong data-lang="pt">Enquadramento:</strong>
+                <strong data-lang="en">Framework:</strong>
+                <span data-lang="pt">A livre circulação e residência de cidadãos da UE e familiares rege-se pela <strong>Lei n.º 37/2006, de 9 de agosto</strong> (CRUE/cartão de residência). A <strong>Lei n.º 23/2007</strong> afasta, em regra, a sua aplicação direta (art. 4.º, n.º 2), sem prejuízo de aplicação subsidiária ou remissão expressa.</span>
+                <span data-lang="en">Free movement and residence for EU citizens and family members are governed by <strong>Law 37/2006, of 9 August</strong> (registration certificate / residence card). <strong>Law 23/2007</strong> generally excludes direct application (Art. 4(2)), subject to subsidiary or express references.</span>
             </div>
-
-            <div class="actions-bar">
-                <a class="pdf-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir Artigo 4.º no PDF (Pág. 4)</a>
-                <button class="btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
-            </div>
-        </div>
-
-        <!-- CAMINHO: ENTRADA E ALOJAMENTO (Artigos 9.º a 16.º - Páginas 6 a 9 do PDF) -->
-        <div id="step-entrada" class="step">
-            <h1>Regras de Entrada e Declaração de Alojamento</h1>
-            <p class="subtitle">O que precisas de cumprir nos primeiros dias após chegares a Portugal:</p>
-            <ul>
-                <li><strong>Documento de viagem válido (Art. 9.º):</strong> Passaporte com validade superior à duração da estada.</li>
-                <li><strong>Meios de subsistência (Art. 11.º e 12.º):</strong> Comprovativo financeiro ou Termo de Responsabilidade subscrito por residente em Portugal.</li>
-                <li><strong>Declaração de Entrada — Prazo de 3 dias úteis (Art. 14.º):</strong> Se entrares por uma fronteira sem controlo vindo de outro Estado Schengen e não ficares em hotel/alojamento local, tens <strong>3 dias úteis</strong> para declarar a entrada.</li>
-            </ul>
-
-            <div class="law-excerpt">
-                <strong>Texto Oficial — Artigo 14.º, n.º 1 (Página 8 do PDF):</strong>
-                "Os cidadãos estrangeiros que entrem no País por uma fronteira não sujeita a controlo, vindos de outro Estado membro, são obrigados a declarar esse facto no prazo de três dias úteis a contar da data de entrada."
-            </div>
-
-            <div class="actions-bar">
-                <a class="pdf-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir Artigo 14.º no PDF (Pág. 8)</a>
-                <button class="btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
+            <div class="actions">
+                <a class="btn-primary" href="https://diariodarepublica.pt/dr/detalhe/lei/37-2006-539604" target="_blank" rel="noopener noreferrer">
+                    <span data-lang="pt">Abrir Lei n.º 37/2006 no DRE</span>
+                    <span data-lang="en">Open Law 37/2006 on DRE</span>
+                </a>
+                <a class="btn-secondary" href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei-2007-23" target="_blank" rel="noopener noreferrer">
+                    <span data-lang="pt">Consultar Lei n.º 23/2007 (DRE)</span>
+                    <span data-lang="en">Check Law 23/2007 (DRE)</span>
+                </a>
+                <button type="button" class="btn-secondary" onclick="openContact('ue_lei37')">
+                    <span data-lang="pt">Ir para contacto UE/CRUE</span>
+                    <span data-lang="en">Go to EU/CRUE contact</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="goTo('step-home')">⬅ Voltar / Back</button>
             </div>
         </div>
 
-        <!-- CAMINHO: PAÍSES TERCEIROS - ESCOLHA DE OBJETIVO -->
+        <div id="step-sem-visto" class="step">
+            <h1 data-lang="pt">Sem visto após outubro de 2025</h1>
+            <h1 data-lang="en">No visa after October 2025</h1>
+            <div class="alert-box">
+                <span data-lang="pt">NIF, NISS e descontos fiscais não conferem título de residência por si só. Confirma riscos de permanência e eventuais exceções antes de viajar.</span>
+                <span data-lang="en">NIF, NISS, and tax contributions do not grant residence by themselves. Verify overstay risks and exceptions before traveling.</span>
+            </div>
+            <div class="actions">
+                <button type="button" class="btn-primary" onclick="openContact('no_visa_post_oct2025')">
+                    <span data-lang="pt">Encaminhar para apoio jurídico</span>
+                    <span data-lang="en">Route to legal aid contact</span>
+                </button>
+                <button type="button" class="btn-secondary" onclick="goTo('step-home')">⬅ Voltar / Back</button>
+            </div>
+        </div>
+
         <div id="step-terceiros" class="step">
-            <h1>Qual é o teu objetivo em Portugal?</h1>
-            <p class="subtitle">Escolhe uma das opções para veres os requisitos específicos e o artigo correspondente da lei:</p>
-            
-            <div class="cards-grid">
-                <button class="card-btn" onclick="goTo('res-trabalho')">
-                    <span class="card-title">💼 Trabalho por Conta de Outrem</span>
-                    <span class="card-desc">Autorização de residência com contrato de trabalho subordinado (Artigos 59.º e 88.º).</span>
+            <h1 data-lang="pt">Países Terceiros e CPLP</h1>
+            <h1 data-lang="en">Third Countries &amp; CPLP</h1>
+            <p class="subtitle" data-lang="pt">Valida sempre o diploma consolidado no DRE e os checklists atuais da AIMA antes de submeter pedidos.</p>
+            <p class="subtitle" data-lang="en">Always verify the consolidated DRE text and current AIMA checklists before filing.</p>
+            <div class="actions">
+                <a class="btn-primary" href="https://aima.gov.pt" target="_blank" rel="noopener noreferrer">AIMA</a>
+                <a class="btn-secondary" href="https://diariodarepublica.pt/dr/legislacao-consolidada/lei-2007-23" target="_blank" rel="noopener noreferrer">DRE — Lei n.º 23/2007</a>
+                <button type="button" class="btn-secondary" onclick="openContact('third_country_visa')">
+                    <span data-lang="pt">Ir para contacto AIMA/Vistos</span>
+                    <span data-lang="en">Go to AIMA/Visa contact</span>
                 </button>
-
-                <button class="card-btn" onclick="goTo('res-independente')">
-                    <span class="card-title">💻 Trabalho Independente / Empreendedor</span>
-                    <span class="card-desc">Prestação de serviços, recibos verdes ou investimento (Artigos 60.º e 89.º).</span>
-                </button>
-
-                <button class="card-btn" onclick="goTo('res-estudo')">
-                    <span class="card-title">🎓 Estudo, Estágio ou Voluntariado</span>
-                    <span class="card-desc">Ensino superior, estágios não remunerados e regras de trabalho (Artigos 91.º a 97.º).</span>
-                </button>
-
-                <button class="card-btn" onclick="goTo('res-familia')">
-                    <span class="card-title">👨‍👩‍👧 Reagrupamento Familiar</span>
-                    <span class="card-desc">Trazer cônjuge, união de facto, filhos ou pais a cargo (Artigos 98.º a 101.º).</span>
-                </button>
-
-                <button class="card-btn" onclick="goTo('res-permanente')">
-                    <span class="card-title">🏡 Residência Permanente</span>
-                    <span class="card-desc">Requisitos após 5 anos de residência legal em Portugal (Artigo 80.º).</span>
-                </button>
-            </div>
-
-            <div class="actions-bar">
-                <button class="btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
+                <button type="button" class="btn-secondary" onclick="goTo('step-home')">⬅ Voltar / Back</button>
             </div>
         </div>
 
-        <!-- RESULTADO: TRABALHO SUBORDINADO (Art. 88.º - Página 36 do PDF) -->
-        <div id="res-trabalho" class="step">
-            <h1>Trabalho por Conta de Outrem (Subordinado)</h1>
-            <p class="subtitle">Requisitos para obtenção de Autorização de Residência para exercício de atividade profissional subordinada:</p>
-            <ul>
-                <li><strong>Contrato de trabalho</strong> celebrado nos termos da lei (ou promessa de contrato para pedido de visto).</li>
-                <li><strong>Inscrição na Segurança Social</strong> (NISS) e situação contributiva regularizada.</li>
-                <li><strong>Meios de subsistência</strong> e comprovativo de <strong>alojamento</strong> (Artigo 77.º).</li>
-                <li>Registo criminal sem condenação por crime punível em Portugal com pena superior a 1 ano.</li>
-            </ul>
+        <section id="contact-section" class="contact-box">
+            <h2 data-lang="pt">Formulário de contacto / encaminhamento</h2>
+            <h2 data-lang="en">Contact &amp; routing form</h2>
+            <div class="routing-note" id="routing-info"></div>
 
-            <div class="law-excerpt">
-                <strong>Texto Oficial — Artigo 88.º, n.º 1 (Página 36 do PDF):</strong>
-                "Para além dos requisitos gerais estabelecidos no artigo 77.º, só é concedida autorização de residência para exercício de actividade profissional subordinada a nacionais de Estados terceiros que tenham contrato de trabalho celebrado nos termos da lei e estejam inscritos na segurança social."
-            </div>
-
-            <div class="actions-bar">
-                <a class="pdf-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir Artigo 88.º no PDF (Pág. 36)</a>
-                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-            </div>
-        </div>
-
-        <!-- RESULTADO: TRABALHO INDEPENDENTE (Art. 89.º - Página 36 do PDF) -->
-        <div id="res-independente" class="step">
-            <h1>Trabalho Independente ou Empreendedor</h1>
-            <p class="subtitle">Requisitos para profissionais liberais, prestadores de serviços ou investidores:</p>
-            <ul>
-                <li><strong>Contrato de prestação de serviços</strong>, constituição de sociedade ou início de atividade nas Finanças e Segurança Social.</li>
-                <li>Habilitação profissional (inscrição na Ordem profissional respetiva, quando exigível).</li>
-                <li><strong>Para empreendedores (Art. 60.º):</strong> Comprovar operações de investimento efetuadas ou meios financeiros disponíveis em Portugal com intenção de investir.</li>
-                <li>Meios de subsistência e comprovativo de alojamento.</li>
-            </ul>
-
-            <div class="law-excerpt">
-                <strong>Texto Oficial — Artigo 89.º, n.º 1 (Página 36 do PDF):</strong>
-                "Só é concedida autorização de residência para exercício de actividade profissional independente a nacionais de Estados terceiros que: a) Tenham constituído sociedade nos termos da lei, declarado o início de actividade junto da administração fiscal e da segurança social como pessoa singular ou celebrado um contrato de prestação de serviços para o exercício de uma profissão liberal..."
-            </div>
-
-            <div class="actions-bar">
-                <a class="pdf-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir Artigo 89.º no PDF (Pág. 36)</a>
-                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-            </div>
-        </div>
-
-        <!-- RESULTADO: ESTUDO (Art. 91.º a 97.º - Páginas 37 a 39 do PDF) -->
-        <div id="res-estudo" class="step">
-            <h1>Estudantes, Estagiários e Voluntários</h1>
-            <p class="subtitle">Condições de residência e regras sobre o exercício de trabalho remunerado:</p>
-            <ul>
-                <li><strong>Ensino Superior (Art. 91.º):</strong> Prova de matrícula, pagamento de propinas, meios de subsistência e seguro de saúde (ou SNS).</li>
-                <li><strong>Estágio não remunerado (Art. 93.º):</strong> Contrato de formação certificado pelo IEFP com entidade reconhecida.</li>
-                <li><strong>Voluntariado (Art. 94.º):</strong> Contrato com a organização responsável em Portugal descrevendo tarefas e horário.</li>
-                <li><strong>Posso trabalhar? (Art. 97.º):</strong> Estagiários não remunerados e voluntários não podem trabalhar. Estudantes podem trabalhar fora do horário de estudos mediante autorização prévia.</li>
-            </ul>
-
-            <div class="law-excerpt">
-                <strong>Texto Oficial — Artigo 97.º, n.º 2 (Página 39 do PDF):</strong>
-                "Fora do período consagrado ao programa de estudos e sob reserva das regras e condições aplicáveis à actividade pertinente, os estudantes podem exercer uma actividade profissional subordinada, nos termos do n.º 1 do artigo 88.º, mediante autorização prévia concedida..."
-            </div>
-
-            <div class="actions-bar">
-                <a class="pdf-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir Artigos 91.º a 97.º no PDF (Pág. 37)</a>
-                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-            </div>
-        </div>
-
-        <!-- RESULTADO: REAGRUPAMENTO FAMILIAR (Art. 98.º a 101.º - Páginas 39 a 41 do PDF) -->
-        <div id="res-familia" class="step">
-            <h1>Reagrupamento Familiar</h1>
-            <p class="subtitle">Direito de reunir a família para titulares de autorização de residência válida:</p>
-            <ul>
-                <li><strong>Quem pode ser reagrupado (Art. 99.º e 100.º):</strong> Cônjuge ou parceiro em União de Facto comprovada, filhos menores/incapazes a cargo, filhos maiores solteiros a estudar em Portugal, e pais (ascendentes em 1.º grau) a cargo.</li>
-                <li><strong>Condições obrigatórias (Art. 101.º):</strong> O residente deve comprovar que dispõe de <strong>alojamento</strong> e <strong>meios de subsistência</strong> suficientes para sustentar a família.</li>
-            </ul>
-
-            <div class="law-excerpt">
-                <strong>Texto Oficial — Artigo 98.º, n.º 1 (Página 40 do PDF):</strong>
-                "O cidadão com autorização de residência válida tem direito ao reagrupamento familiar com os membros da família que se encontrem fora do território nacional, que com ele tenham vivido noutro país, que dele dependam ou que com ele coabitem, independentemente de os laços familiares serem anteriores ou posteriores à entrada do residente."
-            </div>
-
-            <div class="actions-bar">
-                <a class="pdf-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir Artigo 98.º no PDF (Pág. 40)</a>
-                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-            </div>
-        </div>
-
-        <!-- RESULTADO: RESIDÊNCIA PERMANENTE (Art. 80.º - Página 33 do PDF) -->
-        <div id="res-permanente" class="step">
-            <h1>Autorização de Residência Permanente</h1>
-            <p class="subtitle">Segundo o <strong>Artigo 80.º</strong>, podes pedir a residência permanente quando cumprires cumulativamente estes requisitos:</p>
-            <ul>
-                <li>Ser titular de autorização de residência temporária há <strong>pelo menos 5 anos</strong>.</li>
-                <li>Durante os últimos 5 anos de residência em Portugal, não ter sido condenado em pena(s) que, isolada ou cumulativamente, ultrapassem 1 ano de prisão.</li>
-                <li>Dispor de <strong>meios de subsistência</strong> e <strong>alojamento</strong>.</li>
-                <li>Comprovar ter conhecimento do <strong>Português básico</strong>.</li>
-            </ul>
-
-            <div class="law-excerpt">
-                <strong>Texto Oficial — Artigo 80.º, n.º 1 (Página 33 do PDF):</strong>
-                "Beneficiam de uma autorização de residência permanente os cidadãos estrangeiros que, cumulativamente: a) Sejam titulares de autorização de residência temporária há pelo menos cinco anos; b) Durante os últimos cinco anos de residência em território português não tenham sido condenados em pena ou penas que, isolada ou cumulativamente, ultrapassem 1 ano de prisão; c) Disponham de meios de subsistência (...); d) Disponham de alojamento; e) Comprovem ter conhecimento do Português básico."
-            </div>
-
-            <div class="actions-bar">
-                <a class="pdf-link" href="https://drive.google.com/file/d/1rJNI88JEOSivP9Acm54Rk-XWd_4vBsib/view?usp=sharing" target="_blank">📄 Abrir Artigo 80.º no PDF (Pág. 33)</a>
-                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-            </div>
-        </div>
-
+            <form onsubmit="submitMailto(event)">
+                <div class="form-row">
+                    <div>
+                        <label for="topic" data-lang="pt">Tipo de dúvida</label>
+                        <label for="topic" data-lang="en">Inquiry topic</label>
+                        <select id="topic" onchange="updateRoutingNote()">
+                            <option value="ue_lei37">UE / EEE / Suíça (Lei 37/2006 &amp; CRUE)</option>
+                            <option value="no_visa_post_oct2025">Sem visto após out. 2025 (Apoio jurídico / CLAIM)</option>
+                            <option value="third_country_visa">Vistos / Renovação / CPLP (AIMA)</option>
+                            <option value="family_reunification">Reagrupamento familiar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="name" data-lang="pt">Nome (opcional)</label>
+                        <label for="name" data-lang="en">Name (optional)</label>
+                        <input id="name" type="text" autocomplete="name">
+                    </div>
+                </div>
+                <div>
+                    <label for="message" data-lang="pt">Resumo da dúvida (sem dados sensíveis)</label>
+                    <label for="message" data-lang="en">Summary (avoid sensitive IDs)</label>
+                    <textarea id="message" rows="4" required></textarea>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn-primary">
+                        <span data-lang="pt">Preparar e-mail para o canal adequado</span>
+                        <span data-lang="en">Prepare email for routing channel</span>
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="copyDraft()">
+                        <span data-lang="pt">Copiar texto</span>
+                        <span data-lang="en">Copy draft</span>
+                    </button>
+                </div>
+            </form>
+        </section>
     </div>
 </main>
 
 <footer>
-    <strong>Nota Informativa:</strong> Este portal educativo baseia-se no texto da Lei n.º 23/2007 [0.1.3]. Como a legislação de imigração sofre alterações periódicas (incluindo a transição do antigo SEF para a AIMA), confirma sempre os formulários e procedimentos atuais nos canais oficiais da AIMA.
+    <span data-lang="pt">Informação educativa sem valor de aconselhamento jurídico. Substitui os endereços <code>exemplo.pt</code> pelos contactos reais da tua ONG, balcão CLAIM ou equipa jurídica antes de publicar.</span>
+    <span data-lang="en">Educational information, not legal advice. Replace <code>exemplo.pt</code> addresses with your NGO, CLAIM desk, or legal team before publishing.</span>
 </footer>
 
 <script>
-    function goTo(stepId) {
-        const steps = document.querySelectorAll('.step');
-        steps.forEach(step => step.classList.remove('active'));
-        document.getElementById(stepId).classList.add('active');
-        window.scrollTo(0, 0);
-    }
-</script>
+    const ROUTING = {
+        ue_lei37: {
+            email: "ue-apoio@exemplo.pt",
+            pt: "Encaminhamento sugerido: Balcão municipal / apoio europeu (CRUE — Lei n.º 37/2006) → ue-apoio@exemplo.pt",
+            en: "Suggested routing: Municipal / EU desk (CRUE — Law 37/2006) → ue-apoio@exemplo.pt"
+        },
+        no_visa_post_oct2025: {
+            email: "juridico-urgente@exemplo.pt",
+            pt: "Encaminhamento sugerido: Clínica jurídica / ONG / CLAIM (triagem prioritária) → juridico-urgente@exemplo.pt",
+            en: "Suggested routing: Legal clinic / NGO / CLAIM (priority triage) → juridico-urgente@exemplo.pt"
+        },
+        third_country_visa: {
+            email: "vistos-aima@exemplo.pt",
+            pt: "Encaminhamento sugerido: Mediador / apoio consular e AIMA → vistos-aima@exemplo.pt",
+            en: "Suggested routing: Consular & AIMA support desk → vistos-aima@exemplo.pt"
+        },
+        family_reunification: {
+            email: "familia@exemplo.pt",
+            pt: "Encaminhamento sugerido: Apoio familiar e reagrupamento → familia@exemplo.pt",
+            en: "Suggested routing: Family reunification desk → familia@exemplo.pt"
+        }
+    };
 
+    let currentLang = "pt";
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.body.classList.toggle("en", lang === "en");
+        document.getElementById("lang-pt").classList.toggle("active", lang === "pt");
+        document.getElementById("lang-en").classList.toggle("active", lang === "en");
+        updateRoutingNote();
+    }
+
+    function goTo(stepId, topicValue) {
+        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+        document.getElementById(stepId).classList.add("active");
+        if (topicValue) {
+            document.getElementById("topic").value = topicValue;
+            updateRoutingNote();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openContact(topicValue) {
+        if (topicValue) {
+            document.getElementById("topic").value = topicValue;
+            updateRoutingNote();
+        }
+        document.getElementById("contact-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateRoutingNote() {
+        const topic = document.getElementById("topic").value;
+        const info = ROUTING[topic] || ROUTING.third_country_visa;
+        document.getElementById("routing-info").textContent = currentLang === "en" ? info.en : info.pt;
+    }
+
+    function buildDraft() {
+        const topic = document.getElementById("topic").value;
+        const name = document.getElementById("name").value.trim();
+        const msg = document.getElementById("message").value.trim();
+        const info = ROUTING[topic] || ROUTING.third_country_visa;
+        const body = `Topic: ${topic}\nName: ${name || "N/A"}\n\n${msg}`;
+        return { to: info.email, subject: `[Portal] ${topic}`, body };
+    }
+
+    function submitMailto(e) {
+        e.preventDefault();
+        const d = buildDraft();
+        window.location.href = `mailto:${encodeURIComponent(d.to)}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+    }
+
+    function copyDraft() {
+        const d = buildDraft();
+        navigator.clipboard?.writeText(`To: ${d.to}\nSubject: ${d.subject}\n\n${d.body}`);
+    }
+
+    updateRoutingNote();
+</script>
 </body>
 </html>
