@@ -1,232 +1,482 @@
-html
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia Prático - Lei dos Estrangeiros em Portugal</title>
+    <title>Portal de Apoio ao Migrante - Guia Lei n.º 23/2007</title>
     <style>
+        :root {
+            --aima-purple: #4B1D78;
+            --aima-purple-dark: #321054;
+            --aima-pink: #E6007E;
+            --aima-pink-light: #FCE4F1;
+            --aima-bg: #F8F7FA;
+            --text-dark: #1F1B24;
+            --text-muted: #5A5266;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f4f6f9;
-            color: #222;
+            background-color: var(--aima-bg);
+            color: var(--text-dark);
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
         }
-        .container {
-            background: #ffffff;
-            max-width: 600px;
+
+        /* BARRA SUPERIOR (ESTILO WEBSITE OFICIAL) */
+        header {
+            background: linear-gradient(135deg, var(--aima-purple-dark) 0%, var(--aima-purple) 70%, var(--aima-pink) 100%);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(75, 29, 120, 0.2);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-badge {
+            background-color: var(--aima-pink);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .header-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .header-link:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* CONTEÚDO PRINCIPAL (OCUPA O ECRÃ INTEIRO) */
+        main {
+            flex: 1;
             width: 100%;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 40px 20px;
         }
+
+        .hero-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 24px rgba(75, 29, 120, 0.06);
+            border-top: 6px solid var(--aima-pink);
+        }
+
         h1 {
-            font-size: 22px;
-            color: #1a365d;
+            font-size: 28px;
+            color: var(--aima-purple);
             margin-top: 0;
+            margin-bottom: 12px;
         }
-        h2 {
-            font-size: 17px;
-            color: #2b6cb0;
-            margin-top: 20px;
-        }
-        p, li {
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
             line-height: 1.6;
-            color: #333;
-            font-size: 15px;
         }
+
         .step {
             display: none;
+            animation: fadeIn 0.25s ease-in-out;
         }
+
         .step.active {
             display: block;
         }
-        .btn {
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* GRELHA DE CARTÕES PARA PREENCHER O MONITOR */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .card-btn {
+            background: white;
+            border: 2px solid #E5DFEC;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-btn:hover {
+            border-color: var(--aima-pink);
+            background-color: #FFF9FC;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(230, 0, 126, 0.12);
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--aima-purple);
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* LISTAS E DETALHES */
+        ul {
+            padding-left: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* CAIXA COM O ARTIGO EXATO DA LEI */
+        .law-excerpt {
+            background-color: #F4EFFA;
+            border-left: 4px solid var(--aima-purple);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #2D1A42;
+        }
+
+        .law-excerpt strong {
+            color: var(--aima-purple);
             display: block;
-            width: 100%;
-            padding: 14px;
-            margin: 10px 0;
-            background-color: #2b6cb0;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        /* BOTÕES DE AÇÃO E PDF */
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 22px;
+            background-color: var(--aima-pink);
             color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+
+        .pdf-link:hover {
+            background-color: #C2006A;
+        }
+
+        .btn-back {
+            padding: 14px 22px;
+            background-color: #EAE4F2;
+            color: var(--aima-purple);
             border: none;
             border-radius: 8px;
-            font-size: 16px;
-            text-align: left;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
             transition: background 0.2s;
         }
-        .btn:hover {
-            background-color: #2c5282;
-        }
-        .btn-back {
-            background-color: #e2e8f0;
-            color: #2d3748;
-            text-align: center;
-            margin-top: 25px;
-            font-weight: bold;
-        }
+
         .btn-back:hover {
-            background-color: #cbd5e0;
+            background-color: #D8CCE6;
         }
-        .pdf-link {
-            display: block;
-            padding: 12px 15px;
-            margin: 15px 0;
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            color: #2b6cb0;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 4px;
-        }
-        .pdf-link:hover {
-            background-color: #bee3f8;
-        }
-        .aviso {
-            background-color: #fffbeb;
-            border-left: 4px solid #d69e2e;
-            padding: 10px 14px;
+
+        /* RODAPÉ */
+        footer {
+            background-color: var(--aima-purple-dark);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 24px 5%;
             font-size: 13px;
-            color: #744210;
-            margin-top: 20px;
-            border-radius: 4px;
+            line-height: 1.6;
+            margin-top: auto;
         }
-        ul {
-            padding-left: 20px;
+
+        @media (max-width: 600px) {
+            .hero-box { padding: 24px 18px; }
+            h1 { font-size: 22px; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- PASSO 1: INÍCIO -->
-    <div id="step-1" class="step active">
-        <h1>Guia da Lei dos Estrangeiros 🇵🇹</h1>
-        <p>Descobre de forma simples os requisitos de entrada e residência em Portugal com base na <strong>Lei n.º 23/2007</strong>.</p>
-        <p><strong>1. Qual é a tua situação atual?</strong></p>
-        <button class="btn" onclick="goTo('step-ue')">🇪🇺 Sou cidadão da União Europeia, EEE ou Suíça</button>
-        <button class="btn" onclick="goTo('step-terceiros')">🌍 Sou cidadão de outro país (Fora da UE)</button>
-        <button class="btn" onclick="goTo('step-entrada')">🛂 Regras de Entrada e Alojamento em Portugal</button>
-
-        <a class="pdf-link" href="https://google.com" target="_blank">📄 Consultar PDF Oficial: Lei n.º 23/2007</a>
+<header>
+    <div class="logo" onclick="goTo('step-1')">
+        <span>Guia Migração Portugal</span>
+        <span class="logo-badge">Lei 23/2007</span>
     </div>
+    <a class="header-link" href="https://google.com" target="_blank">📄 Abrir PDF Completo</a>
+</header>
 
-    <!-- CAMINHO: UNIÃO EUROPEIA (Artigo 4.º) -->
-    <div id="step-ue" class="step">
-        <h1>Cidadãos da União Europeia</h1>
-        <p>De acordo com o <strong>Artigo 4.º (Âmbito)</strong> da Lei n.º 23/2007, esta lei não se aplica a nacionais da União Europeia, do Espaço Económico Europeu (EEE) ou de países com acordo de livre circulação (nem aos seus familiares diretos).</p>
-        <ul>
-            <li>Tens direito de livre circulação e residência em Portugal.</li>
-            <li>Para estadas superiores a 3 meses, deves pedir o <strong>Certificado de Registo</strong> na Câmara Municipal da tua área de residência.</li>
-        </ul>
-        <button class="btn btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
-    </div>
+<main>
+    <div class="hero-box">
 
-    <!-- CAMINHO: ENTRADA E ALOJAMENTO (Artigos 9.º a 16.º) -->
-    <div id="step-entrada" class="step">
-        <h1>Entrada e Declaração de Alojamento</h1>
-        <p>Segundo o <strong>Capítulo II (Artigos 9.º a 16.º)</strong>, para entrar e permanecer legalmente precisas de:</p>
-        <ul>
-            <li><strong>Documento de viagem válido:</strong> Passaporte com validade superior à duração da estada (Art. 9.º).</li>
-            <li><strong>Visto adequado:</strong> Quando exigível para a tua nacionalidade ou finalidade da viagem (Art. 10.º).</li>
-            <li><strong>Meios de subsistência:</strong> Comprovativo financeiro para a estada ou Termo de Responsabilidade assinado por residente em Portugal (Art. 11.º e 12.º).</li>
-            <li><strong>Declaração de Entrada (Prazo de 3 dias úteis):</strong> Se entrares por uma fronteira sem controlo vindo de outro país Schengen e não ficares num hotel, tens <strong>3 dias úteis</strong> para declarar a entrada às autoridades (Art. 14.º).</li>
-        </ul>
-        <a class="pdf-link" href="https://google.com" target="_blank">📄 Ler Artigos 9.º a 16.º no PDF</a>
-        <button class="btn btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
-    </div>
+        <!-- PASSO 1: INÍCIO -->
+        <div id="step-1" class="step active">
+            <h1>Bem-vindo ao Guia Prático de Regularização</h1>
+            <p class="subtitle">Seleciona a tua situação abaixo para consultar os requisitos legais, prazos e os artigos exatos da <strong>Lei dos Estrangeiros (Lei n.º 23/2007)</strong>.</p>
+            
+            <div class="cards-grid">
+                <button class="card-btn" onclick="goTo('step-ue')">
+                    <span class="card-title">🇪🇺 Cidadão da União Europeia / EEE</span>
+                    <span class="card-desc">Regras de livre circulação e registo para cidadãos europeus e familiares (Artigo 4.º).</span>
+                </button>
 
-    <!-- CAMINHO: PAÍSES TERCEIROS - ESCOLHA DE OBJETIVO -->
-    <div id="step-terceiros" class="step">
-        <h1>Qual é o teu objetivo em Portugal?</h1>
-        <p>Escolhe o motivo principal do teu pedido de visto ou autorização de residência:</p>
-        <button class="btn" onclick="goTo('res-trabalho')">💼 Trabalho por conta de outrem (Subordinado)</button>
-        <button class="btn" onclick="goTo('res-independente')">💻 Trabalho Independente ou Empreendedor</button>
-        <button class="btn" onclick="goTo('res-estudo')">🎓 Estudo, Investigação ou Voluntariado</button>
-        <button class="btn" onclick="goTo('res-familia')">👨‍👩‍👧 Reagrupamento Familiar</button>
-        <button class="btn" onclick="goTo('res-permanente')">🏡 Residência Permanente (5 anos em Portugal)</button>
-        <button class="btn btn-back" onclick="goTo('step-1')">⬅ Voltar</button>
-    </div>
+                <button class="card-btn" onclick="goTo('step-terceiros')">
+                    <span class="card-title">🌍 Cidadão de País Terceiro (Fora da UE)</span>
+                    <span class="card-desc">Vistos e Autorizações de Residência para trabalho, estudo, família ou residência permanente.</span>
+                </button>
 
-    <!-- RESULTADO: TRABALHO SUBORDINADO (Art. 59.º e 88.º) -->
-    <div id="res-trabalho" class="step">
-        <h1>Trabalho por Conta de Outrem</h1>
-        <p>Com base nos <strong>Artigos 59.º, 77.º e 88.º</strong>, os requisitos gerais incluem:</p>
-        <ul>
-            <li><strong>Contrato de trabalho</strong> ou promessa de contrato celebrado nos termos da lei.</li>
-            <li><strong>Inscrição na Segurança Social</strong> (NISS) e situação regularizada.</li>
-            <li><strong>Meios de subsistência</strong> e comprovativo de <strong>alojamento</strong>.</li>
-            <li>Ausência de condenação por crime punível em Portugal com pena superior a 1 ano de prisão.</li>
-        </ul>
-        <p><em>Nota: O visto de residência permite duas entradas e é válido por 4 meses para pedir o título de residência em Portugal (Art. 58.º).</em></p>
-        <a class="pdf-link" href="https://google.com" target="_blank">📄 Ver Artigos 59.º e 88.º no PDF</a>
-        <button class="btn btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-    </div>
+                <button class="card-btn" onclick="goTo('step-entrada')">
+                    <span class="card-title">🛂 Entrada e Declaração de Alojamento</span>
+                    <span class="card-desc">Documentos na fronteira, meios de subsistência e prazo de 3 dias úteis (Artigos 9.º a 16.º).</span>
+                </button>
+            </div>
+        </div>
 
-    <!-- RESULTADO: TRABALHO INDEPENDENTE (Art. 60.º e 89.º) -->
-    <div id="res-independente" class="step">
-        <h1>Trabalho Independente / Empreendedor</h1>
-        <p>De acordo com os <strong>Artigos 60.º e 89.º</strong>, deves reunir:</p>
-        <ul>
-            <li><strong>Contrato de prestação de serviços</strong> (profissões liberais) ou constituição de sociedade / início de atividade nas Finanças e Segurança Social.</li>
-            <li>Habilitação profissional (inscrição na respetiva Ordem profissional, quando aplicável).</li>
-            <li>Para <strong>empreendedores</strong>: comprovar investimento efetuado ou meios financeiros disponíveis em Portugal com intenção de investir.</li>
-            <li>Comprovativo de alojamento e meios de subsistência.</li>
-        </ul>
-        <a class="pdf-link" href="https://google.com" target="_blank">📄 Ver Artigos 60.º e 89.º no PDF</a>
-        <button class="btn btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-    </div>
+        <!-- CAMINHO: UNIÃO EUROPEIA (Artigo 4.º - Página 4 do PDF) -->
+        <div id="step-ue" class="step">
+            <h1>Cidadãos da União Europeia, EEE e Suíça</h1>
+            <p class="subtitle">A Lei n.º 23/2007 define exceções claras para cidadãos europeus e seus familiares.</p>
+            <ul>
+                <li><strong>Livre Circulação:</strong> Tens direito de entrar, permanecer e trabalhar em Portugal sem necessidade de visto.</li>
+                <li><strong>Estadas superiores a 3 meses:</strong> Deves solicitar o <strong>Certificado de Registo (CRUE)</strong> na Câmara Municipal da tua área de residência.</li>
+            </ul>
 
-    <!-- RESULTADO: ESTUDO (Art. 62.º, 91.º a 97.º) -->
-    <div id="res-estudo" class="step">
-        <h1>Estudantes, Estagiários e Voluntários</h1>
-        <p>Segundo os <strong>Artigos 62.º e 91.º a 97.º</strong>:</p>
-        <ul>
-            <li><strong>Ensino Superior (Art. 91.º):</strong> Prova de matrícula, pagamento de propinas, meios de subsistência e seguro de saúde (ou inscrição no SNS).</li>
-            <li><strong>Estágio não remunerado (Art. 93.º):</strong> Contrato de formação com empresa ou entidade oficialmente reconhecida.</li>
-            <li><strong>Voluntariado (Art. 94.º):</strong> Contrato com a organização responsável em Portugal descrevendo tarefas e horário.</li>
-            <li><strong>Posso trabalhar enquanto estudo?</strong> Estagiários e voluntários não podem exercer atividade remunerada. Estudantes podem trabalhar fora do horário de estudos mediante autorização prévia (Art. 97.º).</li>
-        </ul>
-        <a class="pdf-link" href="https://google.com" target="_blank">📄 Ver Artigos 91.º a 97.º no PDF</a>
-        <button class="btn btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-    </div>
+            <div class="law-excerpt">
+                <strong>Texto Oficial — Artigo 4.º, n.º 2 (Página 4 do PDF):</strong>
+                "A presente lei não é aplicável a: a) Nacionais de um Estado membro da União Europeia, de um Estado Parte no Espaço Económico Europeu ou de um Estado terceiro com o qual a Comunidade Europeia tenha concluído um acordo de livre circulação de pessoas; (...) c) Nacionais de Estados terceiros membros da família de cidadão português ou de cidadão estrangeiro abrangido pelas alíneas anteriores."
+            </div>
 
-    <!-- RESULTADO: REAGRUPAMENTO FAMILIAR (Art. 98.º a 108.º) -->
-    <div id="res-familia" class="step">
-        <h1>Reagrupamento Familiar</h1>
-        <p>Quem tem autorização de residência válida pode pedir a entrada e residência dos seguintes familiares (<strong>Artigos 98.º a 101.º</strong>):</p>
-        <ul>
-            <li><strong>Cônjuge</strong> ou parceiro em <strong>União de Facto</strong> devidamente comprovada.</li>
-            <li><strong>Filhos menores</strong> ou incapazes a cargo (incluindo adotados).</li>
-            <li><strong>Filhos maiores solteiros</strong> a cargo que estejam a estudar em Portugal.</li>
-            <li><strong>Pais (ascendentes em 1.º grau)</strong> do residente ou do cônjuge, desde que estejam a seu cargo.</li>
-            <li><strong>Requisitos principais:</strong> Comprovativo do laço familiar, alojamento e meios de subsistência (Art. 101.º e 103.º).</li>
-        </ul>
-        <a class="pdf-link" href="https://google.com" target="_blank">📄 Ver Artigos 98.º a 108.º no PDF</a>
-        <button class="btn btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-    </div>
+            <div class="actions-bar">
+                <a class="pdf-link" href="https://google.com" target="_blank">📄 Abrir Artigo 4.º no PDF (Pág. 4)</a>
+                <button class="btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
+            </div>
+        </div>
 
-    <!-- RESULTADO: RESIDÊNCIA PERMANENTE (Art. 80.º e 126.º) -->
-    <div id="res-permanente" class="step">
-        <h1>Autorização de Residência Permanente</h1>
-        <p>Segundo o <strong>Artigo 80.º</strong>, podes pedir a residência permanente quando cumprires estes requisitos:</p>
-        <ul>
-            <li>Ser titular de autorização de residência temporária há <strong>pelo menos 5 anos</strong>.</li>
-            <li>Nos últimos 5 anos, não ter sofrido condenação em pena(s) que ultrapassem 1 ano de prisão.</li>
-            <li>Dispor de <strong>meios de subsistência</strong> e <strong>alojamento</strong>.</li>
-            <li>Comprovar conhecimento de <strong>Português básico</strong>.</li>
-        </ul>
-        <a class="pdf-link" href="https://google.com" target="_blank">📄 Ver Artigo 80.º no PDF</a>
-        <button class="btn btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
-    </div>
+        <!-- CAMINHO: ENTRADA E ALOJAMENTO (Artigos 9.º a 16.º - Páginas 6 a 9 do PDF) -->
+        <div id="step-entrada" class="step">
+            <h1>Regras de Entrada e Declaração de Alojamento</h1>
+            <p class="subtitle">O que precisas de cumprir nos primeiros dias após chegares a Portugal:</p>
+            <ul>
+                <li><strong>Documento de viagem válido (Art. 9.º):</strong> Passaporte com validade superior à duração da estada.</li>
+                <li><strong>Meios de subsistência (Art. 11.º e 12.º):</strong> Comprovativo financeiro ou Termo de Responsabilidade subscrito por residente em Portugal.</li>
+                <li><strong>Declaração de Entrada — Prazo de 3 dias úteis (Art. 14.º):</strong> Se entrares por uma fronteira sem controlo vindo de outro Estado Schengen e não ficares em hotel/alojamento local, tens <strong>3 dias úteis</strong> para declarar a entrada.</li>
+            </ul>
 
-    <div class="aviso">
-        <strong>Nota Informativa:</strong> Este guia baseia-se no texto da Lei n.º 23/2007 [0.1.3]. Como a legislação de imigração sofre atualizações periódicas (incluindo a transição do antigo SEF para a AIMA), confirma sempre os formulários atuais junto dos canais oficiais.
+            <div class="law-excerpt">
+                <strong>Texto Oficial — Artigo 14.º, n.º 1 (Página 8 do PDF):</strong>
+                "Os cidadãos estrangeiros que entrem no País por uma fronteira não sujeita a controlo, vindos de outro Estado membro, são obrigados a declarar esse facto no prazo de três dias úteis a contar da data de entrada."
+            </div>
+
+            <div class="actions-bar">
+                <a class="pdf-link" href="https://google.com" target="_blank">📄 Abrir Artigo 14.º no PDF (Pág. 8)</a>
+                <button class="btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
+            </div>
+        </div>
+
+        <!-- CAMINHO: PAÍSES TERCEIROS - ESCOLHA DE OBJETIVO -->
+        <div id="step-terceiros" class="step">
+            <h1>Qual é o teu objetivo em Portugal?</h1>
+            <p class="subtitle">Escolhe uma das opções para veres os requisitos específicos e o artigo correspondente da lei:</p>
+            
+            <div class="cards-grid">
+                <button class="card-btn" onclick="goTo('res-trabalho')">
+                    <span class="card-title">💼 Trabalho por Conta de Outrem</span>
+                    <span class="card-desc">Autorização de residência com contrato de trabalho subordinado (Artigos 59.º e 88.º).</span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('res-independente')">
+                    <span class="card-title">💻 Trabalho Independente / Empreendedor</span>
+                    <span class="card-desc">Prestação de serviços, recibos verdes ou investimento (Artigos 60.º e 89.º).</span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('res-estudo')">
+                    <span class="card-title">🎓 Estudo, Estágio ou Voluntariado</span>
+                    <span class="card-desc">Ensino superior, estágios não remunerados e regras de trabalho (Artigos 91.º a 97.º).</span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('res-familia')">
+                    <span class="card-title">👨‍👩‍👧 Reagrupamento Familiar</span>
+                    <span class="card-desc">Trazer cônjuge, união de facto, filhos ou pais a cargo (Artigos 98.º a 101.º).</span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('res-permanente')">
+                    <span class="card-title">🏡 Residência Permanente</span>
+                    <span class="card-desc">Requisitos após 5 anos de residência legal em Portugal (Artigo 80.º).</span>
+                </button>
+            </div>
+
+            <div class="actions-bar">
+                <button class="btn-back" onclick="goTo('step-1')">⬅ Voltar ao início</button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: TRABALHO SUBORDINADO (Art. 88.º - Página 36 do PDF) -->
+        <div id="res-trabalho" class="step">
+            <h1>Trabalho por Conta de Outrem (Subordinado)</h1>
+            <p class="subtitle">Requisitos para obtenção de Autorização de Residência para exercício de atividade profissional subordinada:</p>
+            <ul>
+                <li><strong>Contrato de trabalho</strong> celebrado nos termos da lei (ou promessa de contrato para pedido de visto).</li>
+                <li><strong>Inscrição na Segurança Social</strong> (NISS) e situação contributiva regularizada.</li>
+                <li><strong>Meios de subsistência</strong> e comprovativo de <strong>alojamento</strong> (Artigo 77.º).</li>
+                <li>Registo criminal sem condenação por crime punível em Portugal com pena superior a 1 ano.</li>
+            </ul>
+
+            <div class="law-excerpt">
+                <strong>Texto Oficial — Artigo 88.º, n.º 1 (Página 36 do PDF):</strong>
+                "Para além dos requisitos gerais estabelecidos no artigo 77.º, só é concedida autorização de residência para exercício de actividade profissional subordinada a nacionais de Estados terceiros que tenham contrato de trabalho celebrado nos termos da lei e estejam inscritos na segurança social."
+            </div>
+
+            <div class="actions-bar">
+                <a class="pdf-link" href="https://google.com" target="_blank">📄 Abrir Artigo 88.º no PDF (Pág. 36)</a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: TRABALHO INDEPENDENTE (Art. 89.º - Página 36 do PDF) -->
+        <div id="res-independente" class="step">
+            <h1>Trabalho Independente ou Empreendedor</h1>
+            <p class="subtitle">Requisitos para profissionais liberais, prestadores de serviços ou investidores:</p>
+            <ul>
+                <li><strong>Contrato de prestação de serviços</strong>, constituição de sociedade ou início de atividade nas Finanças e Segurança Social.</li>
+                <li>Habilitação profissional (inscrição na Ordem profissional respetiva, quando exigível).</li>
+                <li><strong>Para empreendedores (Art. 60.º):</strong> Comprovar operações de investimento efetuadas ou meios financeiros disponíveis em Portugal com intenção de investir.</li>
+                <li>Meios de subsistência e comprovativo de alojamento.</li>
+            </ul>
+
+            <div class="law-excerpt">
+                <strong>Texto Oficial — Artigo 89.º, n.º 1 (Página 36 do PDF):</strong>
+                "Só é concedida autorização de residência para exercício de actividade profissional independente a nacionais de Estados terceiros que: a) Tenham constituído sociedade nos termos da lei, declarado o início de actividade junto da administração fiscal e da segurança social como pessoa singular ou celebrado um contrato de prestação de serviços para o exercício de uma profissão liberal..."
+            </div>
+
+            <div class="actions-bar">
+                <a class="pdf-link" href="https://google.com" target="_blank">📄 Abrir Artigo 89.º no PDF (Pág. 36)</a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: ESTUDO (Art. 91.º a 97.º - Páginas 37 a 39 do PDF) -->
+        <div id="res-estudo" class="step">
+            <h1>Estudantes, Estagiários e Voluntários</h1>
+            <p class="subtitle">Condições de residência e regras sobre o exercício de trabalho remunerado:</p>
+            <ul>
+                <li><strong>Ensino Superior (Art. 91.º):</strong> Prova de matrícula, pagamento de propinas, meios de subsistência e seguro de saúde (ou SNS).</li>
+                <li><strong>Estágio não remunerado (Art. 93.º):</strong> Contrato de formação certificado pelo IEFP com entidade reconhecida.</li>
+                <li><strong>Voluntariado (Art. 94.º):</strong> Contrato com a organização responsável em Portugal descrevendo tarefas e horário.</li>
+                <li><strong>Posso trabalhar? (Art. 97.º):</strong> Estagiários não remunerados e voluntários não podem trabalhar. Estudantes podem trabalhar fora do horário de estudos mediante autorização prévia.</li>
+            </ul>
+
+            <div class="law-excerpt">
+                <strong>Texto Oficial — Artigo 97.º, n.º 2 (Página 39 do PDF):</strong>
+                "Fora do período consagrado ao programa de estudos e sob reserva das regras e condições aplicáveis à actividade pertinente, os estudantes podem exercer uma actividade profissional subordinada, nos termos do n.º 1 do artigo 88.º, mediante autorização prévia concedida..."
+            </div>
+
+            <div class="actions-bar">
+                <a class="pdf-link" href="https://google.com" target="_blank">📄 Abrir Artigos 91.º a 97.º no PDF (Pág. 37)</a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: REAGRUPAMENTO FAMILIAR (Art. 98.º a 101.º - Páginas 39 a 41 do PDF) -->
+        <div id="res-familia" class="step">
+            <h1>Reagrupamento Familiar</h1>
+            <p class="subtitle">Direito de reunir a família para titulares de autorização de residência válida:</p>
+            <ul>
+                <li><strong>Quem pode ser reagrupado (Art. 99.º e 100.º):</strong> Cônjuge ou parceiro em União de Facto comprovada, filhos menores/incapazes a cargo, filhos maiores solteiros a estudar em Portugal, e pais (ascendentes em 1.º grau) a cargo.</li>
+                <li><strong>Condições obrigatórias (Art. 101.º):</strong> O residente deve comprovar que dispõe de <strong>alojamento</strong> e <strong>meios de subsistência</strong> suficientes para sustentar a família.</li>
+            </ul>
+
+            <div class="law-excerpt">
+                <strong>Texto Oficial — Artigo 98.º, n.º 1 (Página 40 do PDF):</strong>
+                "O cidadão com autorização de residência válida tem direito ao reagrupamento familiar com os membros da família que se encontrem fora do território nacional, que com ele tenham vivido noutro país, que dele dependam ou que com ele coabitem, independentemente de os laços familiares serem anteriores ou posteriores à entrada do residente."
+            </div>
+
+            <div class="actions-bar">
+                <a class="pdf-link" href="https://google.com" target="_blank">📄 Abrir Artigo 98.º no PDF (Pág. 40)</a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: RESIDÊNCIA PERMANENTE (Art. 80.º - Página 33 do PDF) -->
+        <div id="res-permanente" class="step">
+            <h1>Autorização de Residência Permanente</h1>
+            <p class="subtitle">Segundo o <strong>Artigo 80.º</strong>, podes pedir a residência permanente quando cumprires cumulativamente estes requisitos:</p>
+            <ul>
+                <li>Ser titular de autorização de residência temporária há <strong>pelo menos 5 anos</strong>.</li>
+                <li>Durante os últimos 5 anos de residência em Portugal, não ter sido condenado em pena(s) que, isolada ou cumulativamente, ultrapassem 1 ano de prisão.</li>
+                <li>Dispor de <strong>meios de subsistência</strong> e <strong>alojamento</strong>.</li>
+                <li>Comprovar ter conhecimento do <strong>Português básico</strong>.</li>
+            </ul>
+
+            <div class="law-excerpt">
+                <strong>Texto Oficial — Artigo 80.º, n.º 1 (Página 33 do PDF):</strong>
+                "Beneficiam de uma autorização de residência permanente os cidadãos estrangeiros que, cumulativamente: a) Sejam titulares de autorização de residência temporária há pelo menos cinco anos; b) Durante os últimos cinco anos de residência em território português não tenham sido condenados em pena ou penas que, isolada ou cumulativamente, ultrapassem 1 ano de prisão; c) Disponham de meios de subsistência (...); d) Disponham de alojamento; e) Comprovem ter conhecimento do Português básico."
+            </div>
+
+            <div class="actions-bar">
+                <a class="pdf-link" href="https://google.com" target="_blank">📄 Abrir Artigo 80.º no PDF (Pág. 33)</a>
+                <button class="btn-back" onclick="goTo('step-terceiros')">⬅ Escolher outro objetivo</button>
+            </div>
+        </div>
+
     </div>
-</div>
+</main>
+
+<footer>
+    <strong>Nota Informativa:</strong> Este portal educativo baseia-se no texto da Lei n.º 23/2007 [0.1.3]. Como a legislação de imigração sofre alterações periódicas (incluindo a transição do antigo SEF para a AIMA), confirma sempre os formulários e procedimentos atuais nos canais oficiais da AIMA.
+</footer>
 
 <script>
     function goTo(stepId) {
