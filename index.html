@@ -88,7 +88,7 @@
         main {
             flex: 1;
             width: 100%;
-            max-width: 1050px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 40px 20px;
         }
@@ -129,11 +129,18 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .cards-grid {
+        .cards-grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
             margin-top: 20px;
+        }
+
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
         }
 
         .card-btn {
@@ -221,6 +228,24 @@
             background-color: var(--aima-purple-dark);
         }
 
+        .btn-aima-page {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 20px;
+            background-color: #6B21A8;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            font-size: 14.5px;
+            transition: background 0.2s;
+        }
+
+        .btn-aima-page:hover {
+            background-color: var(--aima-purple-dark);
+        }
+
         .btn-contact {
             display: inline-flex;
             align-items: center;
@@ -269,6 +294,12 @@
         body.lang-pt .en { display: none !important; }
         body.lang-en .pt { display: none !important; }
 
+        @media (max-width: 850px) {
+            .cards-grid-3, .cards-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 600px) {
             .hero-box { padding: 24px 18px; }
             h1 { font-size: 22px; }
@@ -305,15 +336,16 @@
                 <span class="en">Select your situation below to check official Portuguese legislation (Diário da República) and find the exact AIMA contact form path.</span>
             </p>
             
-            <div class="cards-grid">
+            <!-- LINHA SUPERIOR: 3 RETÂNGULOS -->
+            <div class="cards-grid-3">
                 <button class="card-btn" onclick="goTo('step-ue')">
                     <span class="card-title">
                         <span class="pt">🇪🇺 Cidadão da UE, EEE ou Suíça</span>
                         <span class="en">🇪🇺 EU, EEA or Swiss Citizen</span>
                     </span>
                     <span class="card-desc">
-                        <span class="pt">Regime de Livre Circulação (Lei n.º 37/2006) e aplicação subsidiária da Lei n.º 23/2007.</span>
-                        <span class="en">Free Movement Regime (Law no. 37/2006) and subsidiary rules of Law no. 23/2007.</span>
+                        <span class="pt">Regime de Livre Circulação (Lei n.º 37/2006), Andorra, Suíça e familiares.</span>
+                        <span class="en">Free Movement Regime (Law no. 37/2006), Andorra, Switzerland & family members.</span>
                     </span>
                 </button>
 
@@ -323,33 +355,58 @@
                         <span class="en">🌍 Non-EU Citizen (Third Country)</span>
                     </span>
                     <span class="card-desc">
-                        <span class="pt">Autorizações de residência para trabalho, estudo, reagrupamento familiar e residência permanente.</span>
-                        <span class="en">Residence permits for work, study, family reunification, and permanent residence.</span>
+                        <span class="pt">Vistos e autorizações de residência para trabalho, estudo, estágio ou voluntariado.</span>
+                        <span class="en">Visas and residence permits for work, study, internships, or volunteering.</span>
                     </span>
                 </button>
 
-                <button class="card-btn" onclick="goTo('step-entrada')">
+                <button class="card-btn" onclick="goTo('step-familia-escolha')">
                     <span class="card-title">
-                        <span class="pt">🛂 Entrada e Alojamento</span>
-                        <span class="en">🛂 Entry & Accommodation Rules</span>
+                        <span class="pt">👨‍👩‍👧 Reagrupamento Familiar</span>
+                        <span class="en">👨‍👩‍👧 Family Reunification</span>
                     </span>
                     <span class="card-desc">
-                        <span class="pt">Documentos de viagem, meios de subsistência e Declaração de Entrada em 3 dias úteis.</span>
-                        <span class="en">Travel documents, financial means, and the 3-working-day Entry Declaration rule.</span>
+                        <span class="pt">Pedidos para familiares fora de Território Nacional (TN) ou já dentro de TN.</span>
+                        <span class="en">Applications for family members outside Portugal (TN) or already inside Portugal.</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- LINHA INFERIOR: 2 RETÂNGULOS -->
+            <div class="cards-grid-2">
+                <button class="card-btn" onclick="goTo('step-primeiro-titulo')">
+                    <span class="card-title">
+                        <span class="pt">🆔 Obter Primeiro Título de Residência</span>
+                        <span class="en">🆔 Obtain First Residence Permit</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Requisitos gerais para quem entrou com visto de residência e vai pedir o primeiro cartão (Art. 58.º e 77.º).</span>
+                        <span class="en">General requirements for residence visa holders applying for their first card (Art. 58 & 77).</span>
+                    </span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('step-renovacoes')">
+                    <span class="card-title">
+                        <span class="pt">🔄 Renovações de Título de Residência</span>
+                        <span class="en">🔄 Residence Permit Renewals</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">Renovação de autorização temporária (Art. 78.º) e passagem a Residência Permanente (Art. 80.º).</span>
+                        <span class="en">Temporary residence renewal (Art. 78) and Permanent Residence after 5 years (Art. 80).</span>
                     </span>
                 </button>
             </div>
         </div>
 
-        <!-- CAMINHO: UNIÃO EUROPEIA (Lei 37/2006 + Lei 23/2007) -->
+        <!-- CAMINHO: UNIÃO EUROPEIA (Lei 37/2006 + Lei 23/2007 + Link AIMA Nacionais UE) -->
         <div id="step-ue" class="step">
             <h1>
-                <span class="pt">🇪🇺 Cidadãos da União Europeia, EEE e Suíça</span>
-                <span class="en">🇪🇺 EU, EEA and Swiss Citizens</span>
+                <span class="pt">🇪🇺 Cidadãos da União Europeia, EEE, Andorra e Suíça</span>
+                <span class="en">🇪🇺 EU, EEA, Andorra and Swiss Citizens</span>
             </h1>
             <p class="subtitle">
-                <span class="pt">Os cidadãos da UE, Espaço Económico Europeu (Islândia, Liechtenstein, Noruega) e Suíça — bem como os seus familiares — regem-se principalmente pela <strong>Lei n.º 37/2006, de 9 de agosto</strong>, aplicando-se a Lei dos Estrangeiros (<strong>Lei n.º 23/2007</strong>) apenas de forma subsidiária ou quando mais favorável.</span>
-                <span class="en">Citizens of the EU, EEA (Iceland, Liechtenstein, Norway), and Switzerland — along with their family members — are primarily governed by <strong>Law no. 37/2006 of August 9</strong>, while the Foreigners Act (<strong>Law no. 23/2007</strong>) applies subsidiarily or where more favorable.</span>
+                <span class="pt">Os cidadãos da UE, Espaço Económico Europeu (Islândia, Liechtenstein, Noruega), Principado de Andorra e Suíça — bem como os seus familiares — regem-se pela <strong>Lei n.º 37/2006, de 9 de agosto</strong>, aplicando-se a Lei n.º 23/2007 de forma subsidiária.</span>
+                <span class="en">Citizens of the EU, EEA (Iceland, Liechtenstein, Norway), Principality of Andorra, and Switzerland — along with their family members — are governed by <strong>Law no. 37/2006 of August 9</strong>, with Law no. 23/2007 applying subsidiarily.</span>
             </p>
             <ul>
                 <li>
@@ -376,15 +433,19 @@
             </div>
 
             <div class="actions-bar">
-                <a class="btn-official" href="https://https://diariodarepublica.pt/dr/detalhe/lei/37-2006-538604" target="_blank">
-                    <span class="pt">🏛️ Lei n.º 37/2006 (Site Oficial)</span>
-                    <span class="en">🏛️ Law no. 37/2006 (Official Portal)</span>
+                <a class="btn-aima-page" href="https://aima.gov.pt/pt/nacionais-ue-e-familiares" target="_blank">
+                    <span class="pt">🌐 Página Oficial AIMA: Nacionais UE e Familiares</span>
+                    <span class="en">🌐 Official AIMA Page: EU Nationals & Family</span>
                 </a>
-                <a class="btn-official" href="https://diariodarepublica.pt/dr/detalhe/lei/23-2007-635814" target="_blank">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Lei n.º 37/2006 (Diário da República)</span>
+                    <span class="en">🏛️ Law no. 37/2006 (Diário da República)</span>
+                </a>
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
                     <span class="pt">🏛️ Lei n.º 23/2007 (Artigo 4.º)</span>
                     <span class="en">🏛️ Law no. 23/2007 (Article 4)</span>
                 </a>
-                <a class="btn-contact" href="https://contactenos.aima.gov.pt/contact-form" target="_blank">
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
                     <span class="pt">✉️ Formulário de Contacto AIMA</span>
                     <span class="en">✉️ AIMA Contact Form</span>
                 </a>
@@ -395,50 +456,147 @@
             </div>
         </div>
 
-        <!-- CAMINHO: ENTRADA E ALOJAMENTO -->
-        <div id="step-entrada" class="step">
+        <!-- CAMINHO: REAGRUPAMENTO FAMILIAR - ESCOLHA DENTRO OU FORA DE TN -->
+        <div id="step-familia-escolha" class="step">
             <h1>
-                <span class="pt">🛂 Regras de Entrada e Declaração de Alojamento</span>
-                <span class="en">🛂 Entry Rules & Accommodation Declaration</span>
+                <span class="pt">👨‍👩‍👧 Reagrupamento Familiar</span>
+                <span class="en">👨‍👩‍👧 Family Reunification</span>
             </h1>
             <p class="subtitle">
-                <span class="pt">Obrigações legais à chegada a Portugal previstas nos Artigos 9.º a 16.º da Lei n.º 23/2007:</span>
-                <span class="en">Legal requirements upon arrival in Portugal under Articles 9 to 16 of Law no. 23/2007:</span>
+                <span class="pt">Onde se encontram os membros da família que pretendes reagrupar? Escolhe a opção correspondente (Artigo 98.º da Lei n.º 23/2007):</span>
+                <span class="en">Where are the family members you wish to reunify currently located? Select the matching option (Article 98 of Law no. 23/2007):</span>
+            </p>
+
+            <div class="cards-grid-2">
+                <button class="card-btn" onclick="goTo('res-familia-fora')">
+                    <span class="card-title">
+                        <span class="pt">✈️ Fora de Território Nacional (TN)</span>
+                        <span class="en">✈️ Outside Portuguese Territory (TN)</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">O familiar ainda está no país de origem ou no estrangeiro e precisa de visto após aprovação do pedido (Art. 98.º, n.º 1 e Art. 64.º).</span>
+                        <span class="en">The family member is still abroad and will receive a residence visa once approved (Art. 98(1) & Art. 64).</span>
+                    </span>
+                </button>
+
+                <button class="card-btn" onclick="goTo('res-familia-dentro')">
+                    <span class="card-title">
+                        <span class="pt">🇵🇹 Dentro de Território Nacional (TN)</span>
+                        <span class="en">🇵🇹 Inside Portuguese Territory (TN)</span>
+                    </span>
+                    <span class="card-desc">
+                        <span class="pt">O familiar já entrou legalmente em Portugal e depende ou coabita com o titular de autorização de residência (Art. 98.º, n.º 2).</span>
+                        <span class="en">The family member has already entered Portugal legally and depends on or cohabits with the resident (Art. 98(2)).</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="actions-bar">
+                <button class="btn-back" onclick="goTo('step-1')">
+                    <span class="pt">⬅ Voltar ao início</span>
+                    <span class="en">⬅ Back to start</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: REAGRUPAMENTO FORA DE TN -->
+        <div id="res-familia-fora" class="step">
+            <h1>
+                <span class="pt">✈️ Reagrupamento Familiar — Familiar Fora de Portugal (TN)</span>
+                <span class="en">✈️ Family Reunification — Family Member Outside Portugal</span>
+            </h1>
+            <p class="subtitle">
+                <span class="pt">Procedimento previsto no <strong>Artigo 98.º, n.º 1</strong> e no <strong>Artigo 64.º</strong> da Lei n.º 23/2007:</span>
+                <span class="en">Procedure under <strong>Article 98(1)</strong> and <strong>Article 64</strong> of Law no. 23/2007:</span>
             </p>
             <ul>
                 <li>
-                    <span class="pt"><strong>Passaporte e Visto (Art. 9.º e 10.º):</strong> Documento de viagem válido por tempo superior à estada e visto adequado (quando exigido).</span>
-                    <span class="en"><strong>Passport & Visa (Art. 9 & 10):</strong> Travel document valid beyond the intended stay and appropriate visa (when required).</span>
+                    <span class="pt"><strong>Quem pede:</strong> O titular de autorização de residência válida em Portugal solicita o reagrupamento junto da AIMA (Art. 103.º, n.º 1).</span>
+                    <span class="en"><strong>Who applies:</strong> The holder of a valid residence permit in Portugal submits the application to AIMA (Art. 103(1)).</span>
                 </li>
                 <li>
-                    <span class="pt"><strong>Meios de Subsistência (Art. 11.º e 12.º):</strong> Comprovativo financeiro ou Termo de Responsabilidade assinado por residente legal em Portugal.</span>
-                    <span class="en"><strong>Financial Means (Art. 11 & 12):</strong> Proof of sufficient funds or a Term of Responsibility signed by a legal resident in Portugal.</span>
+                    <span class="pt"><strong>Familiares abrangidos (Art. 99.º e 100.º):</strong> Cônjuge ou parceiro em União de Facto comprovada, filhos menores/incapazes a cargo, filhos maiores solteiros a estudar em Portugal e ascendentes em 1.º grau (pais) a cargo.</span>
+                    <span class="en"><strong>Eligible family (Art. 99 & 100):</strong> Spouse or proven civil partner, dependent minor/incapacitated children, unmarried adult children studying in Portugal, and dependent parents.</span>
                 </li>
                 <li>
-                    <span class="pt"><strong>Declaração de Entrada — 3 dias úteis (Art. 14.º):</strong> Obrigatória para cidadãos de fora da UE que entrem em Portugal por uma fronteira sem controlo (vindos de outro país Schengen) e não fiquem alojados em hotel.</span>
-                    <span class="en"><strong>Entry Declaration — 3 working days (Art. 14):</strong> Mandatory for non-EU citizens entering Portugal via an uncontrolled border (from another Schengen country) who do not stay at a hotel.</span>
+                    <span class="pt"><strong>Requisitos (Art. 101.º):</strong> Comprovativo dos laços familiares, alojamento e meios de subsistência suficientes para o agregado.</span>
+                    <span class="en"><strong>Requirements (Art. 101):</strong> Proof of family ties, accommodation, and sufficient financial means for the household.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Após aprovação (Art. 64.º):</strong> A decisão é comunicada ao Consulado português para emissão imediata de <strong>Visto de Residência</strong> ao familiar.</span>
+                    <span class="en"><strong>Upon approval (Art. 64):</strong> The decision is sent to the Portuguese Consulate for immediate issuance of a <strong>Residence Visa</strong>.</span>
                 </li>
             </ul>
 
             <div class="contact-guide">
                 <strong>
-                    <span class="pt">📩 Precisas de agendar ou esclarecer a Declaração de Entrada?</span>
-                    <span class="en">📩 Need to book or ask about the Entry Declaration?</span>
+                    <span class="pt">📩 Como contactar a AIMA (Familiar Fora de TN):</span>
+                    <span class="en">📩 How to contact AIMA (Family Outside Portugal):</span>
                 </strong>
-                <span class="pt">No formulário da AIMA, escolhe a opção relativa a <strong>"Controlo de Fronteiras / Declaração de Entrada"</strong>.</span>
-                <span class="en">On the AIMA contact form, choose the topic related to <strong>"Border Control / Entry Declaration"</strong>.</span>
+                <span class="pt">No formulário oficial da AIMA, escolhe: <strong>"Reagrupamento Familiar -> Familiar fora de Território Nacional (Art. 98.º, n.º 1)"</strong>.</span>
+                <span class="en">On the official AIMA form, select: <strong>"Family Reunification -> Family member outside National Territory (Art. 98(1))"</strong>.</span>
             </div>
 
             <div class="actions-bar">
-                <a class="btn-official" href="https://diariodarepublica.pt/dr/detalhe/lei/23-2007-635814" target="_blank">
-                    <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 9.º a 16.º)</span>
-                    <span class="en">🏛️ Read Law no. 23/2007 (Articles 9 to 16)</span>
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 64.º e 98.º)</span>
+                    <span class="en">🏛️ Read Law no. 23/2007 (Articles 64 & 98)</span>
                 </a>
-                <a class="btn-contact" href="https://contactenos.aima.gov.pt/contact-form" target="_blank">
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
                     <span class="pt">✉️ Formulário de Contacto AIMA</span>
                     <span class="en">✉️ AIMA Contact Form</span>
                 </a>
-                <button class="btn-back" onclick="goTo('step-1')">
+                <button class="btn-back" onclick="goTo('step-familia-escolha')">
+                    <span class="pt">⬅ Voltar</span>
+                    <span class="en">⬅ Back</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTADO: REAGRUPAMENTO DENTRO DE TN -->
+        <div id="res-familia-dentro" class="step">
+            <h1>
+                <span class="pt">🇵🇹 Reagrupamento Familiar — Familiar Dentro de Portugal (TN)</span>
+                <span class="en">🇵🇹 Family Reunification — Family Member Inside Portugal</span>
+            </h1>
+            <p class="subtitle">
+                <span class="pt">Procedimento previsto no <strong>Artigo 98.º, n.º 2</strong> e no <strong>Artigo 103.º, n.º 2</strong> da Lei n.º 23/2007:</span>
+                <span class="en">Procedure under <strong>Article 98(2)</strong> and <strong>Article 103(2)</strong> of Law no. 23/2007:</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="pt"><strong>Condição essencial (Art. 98.º, n.º 2):</strong> O familiar tem de ter <strong>entrado legalmente em território nacional</strong> e depender ou coabitar com o titular de autorização de residência válida.</span>
+                    <span class="en"><strong>Essential condition (Art. 98(2)):</strong> The family member must have <strong>entered Portugal legally</strong> and depend on or cohabit with the valid residence permit holder.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Quem pode pedir (Art. 103.º, n.º 2):</strong> Quando os membros da família já se encontrem em território nacional, o pedido pode ser solicitado pelos próprios familiares ou pelo titular do direito.</span>
+                    <span class="en"><strong>Who may apply (Art. 103(2)):</strong> When family members are already in Portugal, the application can be submitted by the family members themselves or by the permit holder.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Documentos obrigatórios (Art. 101.º e 103.º):</strong> Prova do laço familiar/união de facto, comprovativo de alojamento, meios de subsistência e documento de viagem válido.</span>
+                    <span class="en"><strong>Mandatory documents (Art. 101 & 103):</strong> Proof of family tie/civil union, proof of accommodation, financial means, and valid travel document.</span>
+                </li>
+            </ul>
+
+            <div class="contact-guide">
+                <strong>
+                    <span class="pt">📩 Como contactar a AIMA (Familiar Dentro de TN):</span>
+                    <span class="en">📩 How to contact AIMA (Family Inside Portugal):</span>
+                </strong>
+                <span class="pt">No formulário oficial da AIMA, escolhe: <strong>"Reagrupamento Familiar -> Familiar em Território Nacional (Art. 98.º, n.º 2)"</strong>.</span>
+                <span class="en">On the official AIMA form, select: <strong>"Family Reunification -> Family member in National Territory (Art. 98(2))"</strong>.</span>
+            </div>
+
+            <div class="actions-bar">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 98.º a 108.º)</span>
+                    <span class="en">🏛️ Read Law no. 23/2007 (Articles 98 to 108)</span>
+                </a>
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
+                    <span class="pt">✉️ Formulário de Contacto AIMA</span>
+                    <span class="en">✉️ AIMA Contact Form</span>
+                </a>
+                <button class="btn-back" onclick="goTo('step-familia-escolha')">
                     <span class="pt">⬅ Voltar</span>
                     <span class="en">⬅ Back</span>
                 </button>
@@ -448,15 +606,15 @@
         <!-- CAMINHO: PAÍSES TERCEIROS - ESCOLHA DE OBJETIVO -->
         <div id="step-terceiros" class="step">
             <h1>
-                <span class="pt">🌍 Qual é o teu objetivo em Portugal?</span>
-                <span class="en">🌍 What is your main purpose in Portugal?</span>
+                <span class="pt">🌍 Países Terceiros — Qual é o teu objetivo?</span>
+                <span class="en">🌍 Non-EU Citizens — What is your purpose?</span>
             </h1>
             <p class="subtitle">
-                <span class="pt">Escolhe o teu caso para acederes aos artigos oficiais da Lei n.º 23/2007 e ao canal de contacto certo:</span>
-                <span class="en">Select your situation to view the official articles of Law no. 23/2007 and the exact contact channel:</span>
+                <span class="pt">Escolhe a finalidade da tua residência para consultar os artigos específicos da Lei n.º 23/2007:</span>
+                <span class="en">Select your residence purpose to check the specific articles of Law no. 23/2007:</span>
             </p>
             
-            <div class="cards-grid">
+            <div class="cards-grid-2">
                 <button class="card-btn" onclick="goTo('res-trabalho')">
                     <span class="card-title">
                         <span class="pt">💼 Trabalho Subordinado / Independente</span>
@@ -476,28 +634,6 @@
                     <span class="card-desc">
                         <span class="pt">Ensino superior, estágios e autorização de trabalho para estudantes (Artigos 91.º a 97.º).</span>
                         <span class="en">Higher education, internships, and work rules for students (Articles 91 to 97).</span>
-                    </span>
-                </button>
-
-                <button class="card-btn" onclick="goTo('res-familia')">
-                    <span class="card-title">
-                        <span class="pt">👨‍👩‍👧 Reagrupamento Familiar</span>
-                        <span class="en">👨‍👩‍👧 Family Reunification</span>
-                    </span>
-                    <span class="card-desc">
-                        <span class="pt">Cônjuge, união de facto, filhos e ascendentes a cargo (Artigos 98.º a 108.º).</span>
-                        <span class="en">Spouse, civil partner, children, and dependent parents (Articles 98 to 108).</span>
-                    </span>
-                </button>
-
-                <button class="card-btn" onclick="goTo('res-permanente')">
-                    <span class="card-title">
-                        <span class="pt">🏡 Residência Permanente e Renovações</span>
-                        <span class="en">🏡 Permanent Residence & Renewals</span>
-                    </span>
-                    <span class="card-desc">
-                        <span class="pt">Renovação de título temporário (Art. 78.º) e Residência Permanente após 5 anos (Art. 80.º).</span>
-                        <span class="en">Temporary permit renewals (Art. 78) and Permanent Residence after 5 years (Art. 80).</span>
                     </span>
                 </button>
             </div>
@@ -541,11 +677,11 @@
             </div>
 
             <div class="actions-bar">
-                <a class="btn-official" href="https://diariodarepublica.pt/dr/detalhe/lei/23-2007-635814" target="_blank">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
                     <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 88.º e 89.º)</span>
                     <span class="en">🏛️ Read Law no. 23/2007 (Articles 88 & 89)</span>
                 </a>
-                <a class="btn-contact" href="https://contactenos.aima.gov.pt/contact-form" target="_blank">
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
                     <span class="pt">✉️ Formulário de Contacto AIMA</span>
                     <span class="en">✉️ AIMA Contact Form</span>
                 </a>
@@ -572,8 +708,8 @@
                     <span class="en"><strong>Internships & Volunteering (Art. 93 & 94):</strong> Recognized training agreement or contract with an accredited volunteering organization.</span>
                 </li>
                 <li>
-                    <span class="pt"><strong>Direito ao Trabalho (Art. 97.º):</strong> Estudantes podem trabalhar subordinadamente fora do horário de estudos (mediante notificação/autorização). Estagiários não remunerados e voluntários não podem exercer atividade remunerada.</span>
-                    <span class="en"><strong>Right to Work (Art. 97):</strong> Students may work outside study hours (subject to notification/authorization). Unpaid interns and volunteers cannot undertake paid employment.</span>
+                    <span class="pt"><strong>Direito ao Trabalho (Art. 97.º):</strong> Estudantes podem trabalhar subordinadamente fora do horário de estudos. Estagiários não remunerados e voluntários não podem exercer atividade remunerada.</span>
+                    <span class="en"><strong>Right to Work (Art. 97):</strong> Students may work outside study hours. Unpaid interns and volunteers cannot undertake paid employment.</span>
                 </li>
             </ul>
 
@@ -587,11 +723,11 @@
             </div>
 
             <div class="actions-bar">
-                <a class="btn-official" href="https://diariodarepublica.pt/dr/detalhe/lei/23-2007-635814" target="_blank">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
                     <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 91.º a 97.º)</span>
                     <span class="en">🏛️ Read Law no. 23/2007 (Articles 91 to 97)</span>
                 </a>
-                <a class="btn-contact" href="https://contactenos.aima.gov.pt/contact-form" target="_blank">
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
                     <span class="pt">✉️ Formulário de Contacto AIMA</span>
                     <span class="en">✉️ AIMA Contact Form</span>
                 </a>
@@ -602,86 +738,102 @@
             </div>
         </div>
 
-        <!-- RESULTADO: FAMÍLIA -->
-        <div id="res-familia" class="step">
+        <!-- CAMINHO: OBTER PRIMEIRO TÍTULO DE RESIDÊNCIA -->
+        <div id="step-primeiro-titulo" class="step">
             <h1>
-                <span class="pt">👨‍👩‍👧 Reagrupamento Familiar</span>
-                <span class="en">👨‍👩‍👧 Family Reunification</span>
+                <span class="pt">🆔 Obter Primeiro Título de Residência</span>
+                <span class="en">🆔 Obtain First Residence Permit</span>
             </h1>
+            <p class="subtitle">
+                <span class="pt">Passos e condições gerais para a emissão do primeiro cartão de residência em Portugal (<strong>Artigos 58.º, 75.º e 77.º</strong> da Lei n.º 23/2007):</span>
+                <span class="en">Steps and general conditions for issuing your first residence card in Portugal (<strong>Articles 58, 75 & 77</strong> of Law no. 23/2007):</span>
+            </p>
             <ul>
                 <li>
-                    <span class="pt"><strong>Familiares Abrangidos (Art. 99.º e 100.º):</strong> Cônjuge ou parceiro em União de Facto comprovada, filhos menores/incapazes a cargo, filhos maiores solteiros a estudar em Portugal e pais a cargo.</span>
-                    <span class="en"><strong>Eligible Family Members (Art. 99 & 100):</strong> Spouse or proven civil partner, dependent minor/incapacitated children, unmarried adult children studying in Portugal, and dependent parents.</span>
+                    <span class="pt"><strong>Prazo do Visto de Residência (Art. 58.º):</strong> O visto de residência permite duas entradas e habilita a permanecer em Portugal por <strong>4 meses</strong> para solicitar a autorização de residência.</span>
+                    <span class="en"><strong>Residence Visa Validity (Art. 58):</strong> The residence visa allows two entries and entitles the holder to stay in Portugal for <strong>4 months</strong> to apply for the residence permit.</span>
                 </li>
                 <li>
-                    <span class="pt"><strong>Condições Obrigatórias (Art. 101.º):</strong> O residente legal em Portugal deve comprovar alojamento e meios de subsistência para todo o agregado.</span>
-                    <span class="en"><strong>Mandatory Conditions (Art. 101):</strong> The legal resident in Portugal must prove adequate accommodation and financial means for the family.</span>
+                    <span class="pt"><strong>Requisitos Cumulativos (Art. 77.º):</strong> Presença em território português, posse de visto de residência válido, meios de subsistência, comprovativo de alojamento e inscrição na Segurança Social (quando aplicável).</span>
+                    <span class="en"><strong>Cumulative Requirements (Art. 77):</strong> Presence in Portugal, valid residence visa, sufficient financial means, proof of accommodation, and Social Security registration (where applicable).</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Declaração de Entrada (Art. 14.º):</strong> Se entraste por uma fronteira sem controlo (outro país Schengen) e não ficaste em hotel, lembra-te de efetuar a Declaração de Entrada no prazo de <strong>3 dias úteis</strong>.</span>
+                    <span class="en"><strong>Entry Declaration (Art. 14):</strong> If you entered via an uncontrolled border (another Schengen country) and did not stay at a hotel, remember to submit your Entry Declaration within <strong>3 working days</strong>.</span>
                 </li>
             </ul>
 
             <div class="contact-guide">
                 <strong>
-                    <span class="pt">📩 Como contactar a AIMA sobre Reagrupamento Familiar:</span>
-                    <span class="en">📩 How to contact AIMA regarding Family Reunification:</span>
+                    <span class="pt">📩 Como contactar a AIMA para agendar ou pedir o Primeiro Título:</span>
+                    <span class="en">📩 How to contact AIMA to book or request your First Residence Card:</span>
                 </strong>
-                <span class="pt">Acede ao formulário oficial da AIMA e escolhe: <strong>"Reagrupamento Familiar (Artigos 98.º e seguintes)"</strong>.</span>
-                <span class="en">Open the official AIMA form and select: <strong>"Family Reunification (Articles 98 et seq.)"</strong>.</span>
+                <span class="pt">Abre o formulário oficial da AIMA e escolhe: <strong>"Autorização de Residência -> Concessão de Autorização de Residência (Titulares de Visto)"</strong>.</span>
+                <span class="en">Open the official AIMA contact form and select: <strong>"Residence Permit -> Granting of Residence Permit (Visa Holders)"</strong>.</span>
             </div>
 
             <div class="actions-bar">
-                <a class="btn-official" href="https://diariodarepublica.pt/dr/detalhe/lei/23-2007-635814" target="_blank">
-                    <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 98.º a 108.º)</span>
-                    <span class="en">🏛️ Read Law no. 23/2007 (Articles 98 to 108)</span>
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
+                    <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 58.º e 77.º)</span>
+                    <span class="en">🏛️ Read Law no. 23/2007 (Articles 58 & 77)</span>
                 </a>
-                <a class="btn-contact" href="https://contactenos.aima.gov.pt/contact-form" target="_blank">
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
                     <span class="pt">✉️ Formulário de Contacto AIMA</span>
                     <span class="en">✉️ AIMA Contact Form</span>
                 </a>
-                <button class="btn-back" onclick="goTo('step-terceiros')">
-                    <span class="pt">⬅ Voltar</span>
-                    <span class="en">⬅ Back</span>
+                <button class="btn-back" onclick="goTo('step-1')">
+                    <span class="pt">⬅ Voltar ao início</span>
+                    <span class="en">⬅ Back to start</span>
                 </button>
             </div>
         </div>
 
-        <!-- RESULTADO: PERMANENTE E RENOVAÇÕES -->
-        <div id="res-permanente" class="step">
+        <!-- CAMINHO: RENOVAÇÕES DE TÍTULO DE RESIDÊNCIA -->
+        <div id="step-renovacoes" class="step">
             <h1>
-                <span class="pt">🏡 Residência Permanente e Renovações</span>
-                <span class="en">🏡 Permanent Residence & Permit Renewals</span>
+                <span class="pt">🔄 Renovações de Título de Residência</span>
+                <span class="en">🔄 Residence Permit Renewals</span>
             </h1>
+            <p class="subtitle">
+                <span class="pt">Regras legais para renovar a autorização temporária ou pedir a residência permanente (<strong>Artigos 78.º e 80.º</strong> da Lei n.º 23/2007):</span>
+                <span class="en">Legal rules for renewing a temporary permit or applying for permanent residence (<strong>Articles 78 & 80</strong> of Law no. 23/2007):</span>
+            </p>
             <ul>
                 <li>
-                    <span class="pt"><strong>Renovação Temporária (Art. 78.º):</strong> Deve ser pedida antes do fim da validade do título, comprovando meios de subsistência, alojamento e situação fiscal/contributiva regularizada.</span>
-                    <span class="en"><strong>Temporary Renewal (Art. 78):</strong> Must be requested before card expiration, proving financial means, accommodation, and regular tax/social security status.</span>
+                    <span class="pt"><strong>Prazo de Pedido (Art. 78.º, n.º 1):</strong> A renovação deve ser solicitada pelos interessados antes de expirar a validade do cartão (a lei prevê o pedido até 30 dias antes de caducar).</span>
+                    <span class="en"><strong>Application Deadline (Art. 78(1)):</strong> Renewal must be requested before the card expires (the law provides for submitting up to 30 days prior to expiration).</span>
                 </li>
                 <li>
-                    <span class="pt"><strong>Residência Permanente (Art. 80.º):</strong> Exige <strong>5 anos</strong> de residência legal temporária, ausência de condenação superior a 1 ano de prisão nos últimos 5 anos, alojamento, meios de subsistência e prova de <strong>Português básico</strong>.</span>
-                    <span class="en"><strong>Permanent Residence (Art. 80):</strong> Requires <strong>5 years</strong> of legal temporary residence, no prison sentences exceeding 1 year in the last 5 years, accommodation, financial means, and proof of <strong>basic Portuguese</strong>.</span>
+                    <span class="pt"><strong>Requisitos para Renovação Temporária (Art. 78.º, n.º 2):</strong> Comprovar meios de subsistência, alojamento, situação regularizada perante as Finanças e a Segurança Social, e ausência de condenações superiores a 1 ano de prisão.</span>
+                    <span class="en"><strong>Temporary Renewal Requirements (Art. 78(2)):</strong> Prove financial means, accommodation, regular Tax and Social Security status, and no prison sentences exceeding 1 year.</span>
+                </li>
+                <li>
+                    <span class="pt"><strong>Passagem a Residência Permanente (Art. 80.º):</strong> Após <strong>5 anos</strong> de residência legal temporária, podes pedir a Autorização de Residência Permanente comprovando meios de subsistência, alojamento e conhecimento de <strong>Português básico</strong>.</span>
+                    <span class="en"><strong>Permanent Residence (Art. 80):</strong> After <strong>5 years</strong> of legal temporary residence, you can apply for Permanent Residence by proving financial means, accommodation, and <strong>basic Portuguese</strong> proficiency.</span>
                 </li>
             </ul>
 
             <div class="contact-guide">
                 <strong>
-                    <span class="pt">📩 Como contactar a AIMA sobre Renovações ou Residência Permanente:</span>
-                    <span class="en">📩 How to contact AIMA regarding Renewals or Permanent Residence:</span>
+                    <span class="pt">📩 Como contactar a AIMA sobre Renovações:</span>
+                    <span class="en">📩 How to contact AIMA regarding Renewals:</span>
                 </strong>
-                <span class="pt">No formulário da AIMA, escolhe: <strong>"Renovação de Autorização de Residência"</strong> ou <strong>"Autorização de Residência Permanente (Art. 80.º)"</strong>.</span>
-                <span class="en">On the AIMA form, select: <strong>"Renewal of Residence Permit"</strong> or <strong>"Permanent Residence Permit (Art. 80)"</strong>.</span>
+                <span class="pt">No formulário oficial da AIMA, escolhe: <strong>"Renovação de Autorização de Residência"</strong> ou <strong>"Autorização de Residência Permanente (Art. 80.º)"</strong>.</span>
+                <span class="en">On the official AIMA form, select: <strong>"Renewal of Residence Permit"</strong> or <strong>"Permanent Residence Permit (Art. 80)"</strong>.</span>
             </div>
 
             <div class="actions-bar">
-                <a class="btn-official" href="https://diariodarepublica.pt/dr/detalhe/lei/23-2007-635814" target="_blank">
+                <a class="btn-official" href="https://diariodarepublica.pt" target="_blank">
                     <span class="pt">🏛️ Consultar Lei n.º 23/2007 (Artigos 78.º e 80.º)</span>
                     <span class="en">🏛️ Read Law no. 23/2007 (Articles 78 & 80)</span>
                 </a>
-                <a class="btn-contact" href="https://contactenos.aima.gov.pt/contact-form" target="_blank">
+                <a class="btn-contact" href="https://aima.gov.pt" target="_blank">
                     <span class="pt">✉️ Formulário de Contacto AIMA</span>
                     <span class="en">✉️ AIMA Contact Form</span>
                 </a>
-                <button class="btn-back" onclick="goTo('step-terceiros')">
-                    <span class="pt">⬅ Voltar</span>
-                    <span class="en">⬅ Back</span>
+                <button class="btn-back" onclick="goTo('step-1')">
+                    <span class="pt">⬅ Voltar ao início</span>
+                    <span class="en">⬅ Back to start</span>
                 </button>
             </div>
         </div>
